@@ -90,9 +90,11 @@ into a menu button as the page scrolls; on a narrow canvas it keeps only
 the pages, and the contact links sit under Ask Louie. Pages start 9rem
 down (`.stacked-main`) to leave room under it.
 There is no other header, and no footer. Pages other than the homepage and case studies get the standard
-column through `Canvas` (`PageAside`). Ask Louie is an ink pill under the
-name, the one filled control on a page. Text sits
-at a 34rem measure (`.stacked-row`, `.case-prose`), with a narrow column
+column through `Canvas` (`PageAside`). Ask Louie is an ink pill, the one
+filled control on a page: beside the menu on the homepage (Louie,
+2026-11-30), under the name on every other page. Text sits
+at a 34rem measure in a row (`.stacked-row`) and a 40rem measure in case
+study prose (`.case-prose`), with a narrow column
 beside it for a project name or section label. Rules separate rows; there
 are no cards or boxes on these pages.
 

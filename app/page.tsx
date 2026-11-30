@@ -20,8 +20,10 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
  * Homepage, stacked redesign (Louie, 2026-10-29, after David Aerne's
  * meodai.color.pizza, "direction A").
  *
- * The left column stays in view: the line portrait, the name, the role, a
- * preview slot, and the links. The right column stacks short paragraphs,
+ * The left column stays in view: the portrait, the name, the role, one
+ * sentence of intro, and a preview slot. Ask Louie sits beside the menu,
+ * and the work is the first thing in the right column (Louie, 2026-11-30).
+ * The right column stacks short paragraphs,
  * each with its project's name in a narrow column beside it. Hovering a row
  * shows its screenshot in the preview slot; touch screens and narrow
  * windows show the screenshot under the paragraph instead.
@@ -74,10 +76,10 @@ const own: Row[] = experiments.flatMap((experiment) => {
 
 const previews: PreviewItem[] = [...work, ...own].map(({ id, image, loop }) => ({ id, image, loop }));
 
-/** Louie's own intro (About page), with Offboard linked to its case study. */
-const offboardAt = profile.about.intro[2].indexOf("Offboard");
-const beforeOffboard = profile.about.intro[2].slice(0, offboardAt);
-const afterOffboard = profile.about.intro[2].slice(offboardAt + "Offboard".length);
+/** The role breaks before the ampersand (Louie, 2026-11-30). */
+const [roleFirst, roleRest] = profile.role.split(" & ");
+/** The first sentence of Louie's own intro (About page has the rest). */
+const introLine = `${profile.about.intro[0].split(". ")[0]}.`;
 
 function ProjectRow({ row }: { row: Row }) {
   // The whole row opens the case study: the name's link stretches over it
@@ -110,6 +112,13 @@ function ProjectRow({ row }: { row: Row }) {
           </Link>
         </h3>
         <p className="mt-1 text-meta text-foreground-quiet tabular-nums">{row.when}</p>
+        {/* A small picture of the project (Louie, 2026-11-30). It repeats the
+            row's screenshot, so it has no alt text. */}
+        <div className="stacked-thumb shot-mat">
+          <div className="shot overflow-hidden">
+            <Image src={row.loop ? row.loop.poster : row.image.src} alt="" width={row.image.width} height={row.image.height} sizes="144px" className="h-auto w-full" />
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -122,28 +131,17 @@ const sectionTitle = "border-b border-border-default pb-3 text-meta text-foregro
 export default function Home() {
   return (
     <StackedShell
+      bar={<AskLouieButton />}
       aside={<>
         <Portrait size="lg" />
         <h1 className="mt-4 font-display text-name text-foreground">{profile.name}</h1>
-        <p className="mt-5 text-meta text-foreground-quiet">
-          {profile.role}
-          <br />
-          <InlineLink href="/work/offboard">Offboard</InlineLink>
-        </p>
-        <AskLouieButton className="mt-6" />
+        <p className="mt-2 font-display text-heading-md font-medium text-foreground">{roleFirst}{roleRest ? <><br />&amp; {roleRest}</> : null}</p>
+        <p className="mt-6 max-w-[24rem] text-body text-foreground-muted">{introLine} <InlineLink href="/about">More about me</InlineLink></p>
         <HomePreview items={previews} />
         <ContactLinks className="mt-6" />
       </>}
     >
-      <div className="stacked-row stacked-intro">
-        <div className="flex flex-col gap-[1.1em] text-body-lg text-foreground-muted">
-          <p>{profile.about.intro[0]}</p>
-          <p>{beforeOffboard}<InlineLink href="/work/offboard">Offboard</InlineLink>{afterOffboard}</p>
-          <p>Before any of that, I played football at the University of Utah, and then professionally in the CFL. <InlineLink href="/about">More about me</InlineLink></p>
-        </div>
-      </div>
-
-      <section id="work" data-testid="featured-work" aria-labelledby="work-label" className="mt-24 scroll-mt-8">
+      <section id="work" data-testid="featured-work" aria-labelledby="work-label" className="scroll-mt-8">
         <h2 id="work-label" className={sectionTitle}>Work I’m proud of</h2>
         {work.map((row) => <ProjectRow key={row.id} row={row} />)}
       </section>
