@@ -87,8 +87,7 @@ function SiteLinks() {
     // A control beside the menu (`.site-bar-extra`, Ask Louie on the
     // homepage) follows the pill's left edge as it rolls up, so no gap
     // opens between the two. The pill's width is measured once and on a
-    // resize, never per frame: a layout read while a deep link scrolls
-    // made the page land on the wrong section in WebKit.
+    // resize, not per frame, so scrolling forces no layout.
     const extra = nav.parentElement?.querySelector<HTMLElement>(".site-bar-extra") ?? null;
     let span = 0;
     const measure = () => { if (extra && !nav.hasAttribute("data-open")) span = nav.offsetWidth - nav.offsetHeight; };
