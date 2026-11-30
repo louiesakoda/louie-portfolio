@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { useReducedMotionSafe } from "@/components/portfolio/lumo/use-play";
 import { CalendlyIcon, GitHubIcon, LinkedInIcon } from "@/components/system/brand-icons";
@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 // `py-0.5` lifts each link to a 24px tap target (WCAG 2.2, 2.5.8).
 const link = "focus-ring inline-block rounded-xs py-0.5 transition-colors duration-(--duration-fast) hover:text-accent-hover";
 const current = "text-foreground underline decoration-accent-line underline-offset-[0.25em]";
-/** A link with a small mark before its label (Louie, 2026-11-22). The mark
- *  takes the text color, so it stays black and white and greys on hover. */
+/** A link with a small mark. The mark takes the text color, so it stays
+ *  black and white and greys on hover. */
 const withIcon = "inline-flex items-center gap-1.5";
 const icon = "size-3.5 shrink-0";
 
@@ -22,20 +22,26 @@ const icon = "size-3.5 shrink-0";
 const ROLL_START = 24;
 const ROLL_DISTANCE = 220;
 
-/** LinkedIn, GitHub, and Book a Call, each as a list item. The email
+/** LinkedIn, GitHub, and Book a Call, each as a list item. In the menu
+ *  (`iconOnly`) LinkedIn and GitHub are marks with no visible label, after
+ *  a thin line that sets them apart from the pages (Louie, 2026-11-30: a
+ *  mix of labels with and without icons looked disjointed). The email
  *  address is on the résumé (Louie, 2026-10-30: it felt out of place in the
  *  menu). */
-function contactItems(itemClassName?: string) {
+function contactItems(itemClassName?: string, iconOnly = false) {
   const contacts = [
-    { href: profile.links.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-    { href: profile.links.github, label: "GitHub", Icon: GitHubIcon },
-    { href: profile.links.calendly, label: "Book a Call", Icon: CalendlyIcon },
+    { href: profile.links.linkedin, label: "LinkedIn", Icon: LinkedInIcon, mark: true },
+    { href: profile.links.github, label: "GitHub", Icon: GitHubIcon, mark: true },
+    { href: profile.links.calendly, label: "Book a Call", Icon: CalendlyIcon, mark: false },
   ];
   return <>
-    {contacts.map(({ href, label, Icon }) => href ? (
-      <li key={label} className={itemClassName}>
-        <a href={href} target="_blank" rel="noreferrer noopener" className={cn(link, withIcon)}>
-          <Icon className={icon} />{label}<span className="sr-only"> (opens in a new tab)</span>
+    {contacts.map(({ href, label, Icon, mark }, index) => href ? (
+      <li key={label} className={cn(itemClassName, iconOnly && index === 0 && "border-l border-border-default pl-5")}>
+        <a href={href} target="_blank" rel="noreferrer noopener" className={cn(link, withIcon, iconOnly && mark && "p-1")}>
+          {iconOnly ? (
+            mark ? <><Icon className="size-4 shrink-0" /><span className="sr-only">{label}</span></> : label
+          ) : <><Icon className={icon} />{label}</>}
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </li>
     ) : null)}
@@ -78,6 +84,16 @@ function SiteLinks() {
     const nav = navRef.current;
     const scroller = nav?.closest<HTMLElement>("[data-canvas-scroll]");
     if (!nav || !scroller) return;
+    // A control beside the menu (`.site-bar-extra`, Ask Louie on the
+    // homepage) follows the pill's left edge as it rolls up, so no gap
+    // opens between the two. The pill's width is measured once and on a
+    // resize, not per frame, so scrolling forces no layout.
+    const extra = nav.parentElement?.querySelector<HTMLElement>(".site-bar-extra") ?? null;
+    let span = 0;
+    const measure = () => { if (extra && !nav.hasAttribute("data-open")) span = nav.offsetWidth - nav.offsetHeight; };
+    measure();
+    // Inter can arrive after the first measure and change the width.
+    void document.fonts?.ready.then(measure);
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -86,12 +102,16 @@ function SiteLinks() {
         ? Number(top > ROLL_START + ROLL_DISTANCE / 2)
         : Math.min(1, Math.max(0, (top - ROLL_START) / ROLL_DISTANCE));
       nav.style.setProperty("--roll", roll.toFixed(3));
+      if (extra) extra.style.setProperty("--roll-shift", `${(span * roll).toFixed(1)}px`);
       setRolled(roll > 0.5);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     scroller.addEventListener("scroll", schedule, { passive: true });
+    const onResize = () => { measure(); schedule(); };
+    window.addEventListener("resize", onResize);
     return () => {
+      window.removeEventListener("resize", onResize);
       cancelAnimationFrame(frame);
       scroller.removeEventListener("scroll", schedule);
     };
@@ -132,14 +152,15 @@ function SiteLinks() {
       data-open={open ? "" : undefined}
       data-toggling={toggling ? "" : undefined}
       // The muted grey, not the quiet one: on the grey pill the quiet grey
-      // falls under 4.5:1.
-      className="site-nav text-meta text-foreground-muted"
+      // falls under 4.5:1. Inter, not the serif: the menu is a control,
+      // not reading text (Louie, 2026-11-30).
+      className="site-nav font-display text-meta font-medium text-foreground-muted"
     >
-      <ul id="site-menu" inert={hidden} className="flex gap-x-5">
+      <ul id="site-menu" inert={hidden} className="flex items-center gap-x-5">
         {page("/", "Work")}
         {page("/about", "About")}
-        {page("/resume", "Resume", FileText)}
-        {contactItems("site-bar-contact")}
+        {page("/resume", "Resume")}
+        {contactItems("site-bar-contact", true)}
       </ul>
       <button
         type="button"

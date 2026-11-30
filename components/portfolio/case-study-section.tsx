@@ -41,14 +41,14 @@ function CaseStudySection({
       className={cn("scroll-mt-8 focus:outline-none", className)}
     >
       <MotionReveal stagger>
-      <div className="stacked-row">
+      <div className="max-w-[40rem]">
+        {eyebrow ? <p className="mb-3 font-display text-label font-medium uppercase text-foreground-quiet">{eyebrow}</p> : null}
         <RevealHeading
           id={`${id}-heading`}
           className="font-display text-heading-xl text-balance text-foreground"
         >
           {title}
         </RevealHeading>
-        {eyebrow ? <p className="stacked-label pt-1.5 text-meta text-foreground-quiet">{eyebrow}</p> : null}
       </div>
       <div className="case-prose">{children}</div>
       </MotionReveal>

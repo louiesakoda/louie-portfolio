@@ -7,7 +7,9 @@ for (const [path, count] of [["/", 7], ["/work", 10]] as const) {
   test(`${path} loads and its project images decode`, async ({ page }) => {
     if (path === "/") await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
-    const images = page.locator("main article img");
+    // The small pictures under the project names repeat these screenshots,
+    // and a narrow screen hides them, so they are not counted.
+    const images = page.locator("main article img:not(.stacked-thumb img)");
     await expect(images).toHaveCount(count);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();

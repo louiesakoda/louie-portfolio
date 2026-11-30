@@ -52,7 +52,7 @@ export const profile = {
   about: {
     headline: "I design AI products, and I build them.",
     intro: [
-      "I’ve spent more than a decade designing products that help people make complicated decisions. A teacher trying to understand what a student needs next. A student stuck on a problem. A job seeker trying to figure out which opportunity is worth pursuing.",
+      "I’ve spent more than a decade designing products that help people make complicated decisions and be able to act on them. A teacher trying to understand what a student needs next. A student stuck on a problem. A job seeker trying to figure out which opportunity is worth pursuing.",
       "The common thread is turning a lot of information, uncertainty, and complexity into something that feels clear.",
       "Today I lead product and technology at Offboard, where I design, prototype, and build AI systems for people navigating career transitions. I’m still a designer first. I just work much closer to the code now.",
     ],

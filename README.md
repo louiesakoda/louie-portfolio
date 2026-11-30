@@ -79,3 +79,22 @@ docs/         build log
 
 [`docs/build-log.md`](docs/build-log.md) records each deviation from the
 spec and each revision after launch, with its date and reason.
+
+## Work-first homepage, menu, and case study labels, November 30, 2026
+
+Louie's choices, from mock-ups on the local site.
+
+- **Homepage.** The work is the first thing in the right column. The intro
+  is one sentence in the left column, under the role, with "More about me".
+  The role is set in Inter and breaks before the ampersand. The Offboard
+  link under the role is removed. Ask Louie sits beside the menu on the
+  homepage; other pages keep it under the name. Each project row has a
+  small picture under its name where the row does not show its screenshot
+  inline.
+- **Menu.** Inter, not the serif. Pages are words. LinkedIn and GitHub are
+  marks with no visible label, after a thin line. Book a Call is words.
+- **Case studies.** A section's label ("Decision 03") is an eyebrow above
+  its title, not a label in a right-hand column. Prose and section titles
+  use a 40rem measure (was 34rem). The brief keeps its two columns.
+- **Intro wording.** Louie's first intro sentence now ends "and be able to
+  act on them." (homepage and About).

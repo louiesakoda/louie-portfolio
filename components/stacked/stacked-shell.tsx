@@ -19,7 +19,9 @@ import { SiteLinks } from "@/components/stacked/site-links";
  * the docked Ask Louie panel narrows the page (see `.stacked-shell` in
  * globals.css).
  */
-function StackedShell({ aside, rail, children }: {
+function StackedShell({ aside, rail, bar, children }: {
+  /** A control beside the menu (Ask Louie on the homepage). */
+  bar?: React.ReactNode;
   aside: React.ReactNode;
   /** A third, sticky column on the right, shown on wide canvases only (the case study contents). */
   rail?: React.ReactNode;
@@ -36,7 +38,7 @@ function StackedShell({ aside, rail, children }: {
 
   return (
     <div ref={scrollRef} data-canvas-scroll className="@container/canvas relative h-full min-w-0 overflow-y-auto">
-      <header className="site-bar"><SiteLinks /></header>
+      <header className="site-bar">{bar ? <div className="site-bar-extra">{bar}</div> : null}<SiteLinks /></header>
       <div className="stacked-shell" data-rail={rail ? "" : undefined}>
         <div className="stacked-aside">{aside}</div>
         <div className="stacked-main">{children}</div>
