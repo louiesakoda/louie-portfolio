@@ -4,6 +4,9 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 
 const HIGHLIGHT_MS = 1500;
+/** The settle watch: a check every quarter second, for four seconds. */
+const SETTLE_MS = 250;
+const SETTLE_CHECKS = 16;
 
 declare global {
   interface Window {
@@ -39,7 +42,7 @@ function DeepLinkHighlight() {
 
   React.useEffect(() => {
     let timeout: ReturnType<typeof setTimeout> | undefined;
-    let settle: ReturnType<typeof setTimeout> | undefined;
+    let settle: ReturnType<typeof setInterval> | undefined;
     let userScrolled = false;
     const markUserScroll = () => { userScrolled = true; };
     let highlighted: HTMLElement | null = null;
@@ -75,16 +78,27 @@ function DeepLinkHighlight() {
       // preventScroll: the scrollIntoView above already positioned the page.
       target.focus({ preventScroll: true });
 
-      // Settle pass. On a phone the smooth scroll can end short of the
-      // section (seen in WebKit about one load in five). Once it should be
-      // done, align again without animation, unless the visitor has scrolled
-      // on their own since.
-      if (settle) clearTimeout(settle);
+      // Settle watch. On a phone the smooth scroll can end short of the
+      // section: WebKit fixes the destination when the scroll starts, and
+      // on a slow load the page above the target is still growing. One
+      // late check was not enough (it could run before the scroll ended),
+      // so for four seconds, each time the section has stopped moving and
+      // is not at the top, align again without animation. The watch ends
+      // as soon as the visitor scrolls on their own.
+      if (settle) clearInterval(settle);
       userScrolled = false;
-      settle = setTimeout(() => {
+      let checks = 0;
+      let lastTop = Number.NaN;
+      settle = setInterval(() => {
+        checks += 1;
+        if (userScrolled || checks > SETTLE_CHECKS) { clearInterval(settle); return; }
         const top = target.getBoundingClientRect().top;
-        if (!userScrolled && (top < -8 || top > 64)) target.scrollIntoView({ behavior: "auto", block: "start" });
-      }, 900);
+        // "instant", not "auto": the scroller sets `scroll-behavior:
+        // smooth`, so "auto" would start one more smooth scroll, which
+        // can stall the same way.
+        if (top === lastTop && (top < -8 || top > 64)) target.scrollIntoView({ behavior: "instant", block: "start" });
+        lastTop = top;
+      }, SETTLE_MS);
 
       // Clear the previous target's highlight immediately rather than
       // letting two sections glow at once. Two reveals in quick succession
@@ -111,7 +125,7 @@ function DeepLinkHighlight() {
 
     return () => {
       cancelled = true;
-      if (settle) clearTimeout(settle);
+      if (settle) clearInterval(settle);
       for (const type of ["wheel", "touchstart", "keydown"]) window.removeEventListener(type, markUserScroll);
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", reveal);
