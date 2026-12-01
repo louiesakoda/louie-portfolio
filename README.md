@@ -106,3 +106,17 @@ at the top right of every page, not under the name. On a case study it
 reads "Ask about this project". On a narrow canvas a case study shows
 "Ask", because the full label does not fit beside the menu; the button
 keeps its full accessible name.
+
+## Brief headings, a calmer Ask panel, and the thinking ring, December 1, 2026
+
+Louie's requests.
+
+- **Case study brief.** Problem, What I did, and Result are headings over
+  their text (Inter, `text-heading-md`), not small labels in a side
+  column. The rows use the 40rem measure of the sections below.
+- **Ask Louie panel.** The "Paste a job description" card is now one small
+  link under the starter questions. It stays because it is the only way
+  into the job comparison (spec §22). The starter questions are pills,
+  not full-width rows.
+- **Thinking ring.** The arc is drawn inside the avatar's box and the photo
+  steps in to 80%. Outside the box, the thread's scroll area cut it off.

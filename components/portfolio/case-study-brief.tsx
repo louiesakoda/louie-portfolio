@@ -18,18 +18,18 @@ const ROWS = [
  * this still leaves with the story. Every line restates the case study;
  * the brief adds no claim of its own.
  *
- * Stacked redesign: each row is the text with its label in the narrow
- * column beside it, ruled like the homepage list. The label leads in the
- * markup (a `dt` comes before its `dd`) and moves to the side on wide
- * canvases.
+ * Each row is a heading over its text, ruled like the homepage list
+ * (Louie, 2026-12-01: the small label off to the side was too quiet for
+ * the three lines that carry the story). The rows share the 40rem measure
+ * of the sections below.
  */
 function CaseStudyBrief({ brief, className }: { brief: CaseStudyBriefContent; className?: string }) {
   return (
     <dl className={cn("border-t border-border-default", className)}>
       {ROWS.map((row) => (
-        <div key={row.key} className="stacked-row border-b border-border-default py-5">
-          <dt className="stacked-label order-2 text-meta text-foreground-quiet">{row.label}</dt>
-          <dd className="text-body text-foreground-muted">{brief[row.key]}</dd>
+        <div key={row.key} className="border-b border-border-default py-6">
+          <dt className="max-w-[40rem] font-display text-heading-md text-foreground">{row.label}</dt>
+          <dd className="mt-1.5 max-w-[40rem] text-body text-foreground-muted">{brief[row.key]}</dd>
         </div>
       ))}
     </dl>

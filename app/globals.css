@@ -420,10 +420,16 @@
   display: inline-flex;
   border-radius: 9999px;
 }
+/* The ring is drawn inside the avatar's own box, and the photo steps in to
+   make room: an arc outside the box was cut off by the thread's scroll
+   area, which clips what runs past its edge (Louie, 2026-12-01). */
+.ask-thinking-ring > * {
+  scale: 0.8;
+}
 .ask-thinking-ring::after {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: 0;
   border-radius: inherit;
   background: conic-gradient(from 0deg, transparent 0 30%, hsl(var(--foreground) / 0.25) 55%, hsl(var(--foreground)) 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
