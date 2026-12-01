@@ -34,6 +34,7 @@ function CaseStudyLayout({ label, title, lead, facts, anchors, header, children 
 }) {
   return (
     <StackedShell
+      bar={<AskLouieButton detail="about this project" />}
       rail={<TableOfContents anchors={anchors} />}
       aside={<>
         <Link href="/" aria-label={`${profile.name}, home`} className="focus-ring w-fit rounded-xs">
@@ -42,7 +43,6 @@ function CaseStudyLayout({ label, title, lead, facts, anchors, header, children 
         <p className="mt-2 font-display text-heading-md text-foreground">
           <Link href="/" className={quietLink}>{profile.name}</Link>
         </p>
-        <AskLouieButton label="Ask about this project" className="mt-5" />
         <dl className="mt-8 grid gap-2.5">
           {facts.map((fact) => (
             <div key={fact.label}>

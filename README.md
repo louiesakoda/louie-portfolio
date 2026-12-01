@@ -98,3 +98,11 @@ Louie's choices, from mock-ups on the local site.
   use a 40rem measure (was 34rem). The brief keeps its two columns.
 - **Intro wording.** Louie's first intro sentence now ends "and be able to
   act on them." (homepage and About).
+
+## Ask Louie beside the menu on every page, November 30, 2026
+
+Louie's choice, after the homepage change. Ask Louie sits beside the menu
+at the top right of every page, not under the name. On a case study it
+reads "Ask about this project". On a narrow canvas a case study shows
+"Ask", because the full label does not fit beside the menu; the button
+keeps its full accessible name.

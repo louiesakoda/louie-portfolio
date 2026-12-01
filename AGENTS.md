@@ -83,16 +83,17 @@ the trial is reverted.
 
 **Layout.** Every page uses the stacked layout (`components/stacked/`),
 after David Aerne's meodai.color.pizza: a left column that stays in view
-(line portrait, name, Ask Louie, and facts on a case study) beside one
+(portrait, name, and facts on a case study) beside one
 column of stacked text. The site menu sits in a sticky pill at the top
 right (`.site-bar`, from `StackedShell`; Louie, 2026-10-30) and rolls up
 into a menu button as the page scrolls; on a narrow canvas it keeps only
-the pages, and the contact links sit under Ask Louie. Pages start 9rem
+the pages, and the contact links sit at the end of the left column. Pages start 9rem
 down (`.stacked-main`) to leave room under it.
 There is no other header, and no footer. Pages other than the homepage and case studies get the standard
 column through `Canvas` (`PageAside`). Ask Louie is an ink pill, the one
-filled control on a page: beside the menu on the homepage (Louie,
-2026-11-30), under the name on every other page. Text sits
+filled control on a page, beside the menu on every page (Louie,
+2026-11-30). On a case study it reads "Ask about this project"; a narrow
+canvas shows "Ask" and keeps the full name for assistive tech. Text sits
 at a 34rem measure in a row (`.stacked-row`) and a 40rem measure in case
 study prose (`.case-prose`), with a narrow column
 beside it for a project name or section label. Rules separate rows; there
