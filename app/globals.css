@@ -722,7 +722,7 @@
   height: 0;
   padding-inline: max(16px, 3vw);
 }
-/* A control beside the menu (Ask Louie on the homepage). It is as tall as
+/* The control beside the menu (Ask Louie). It is as tall as
    the pill, and it follows the pill's left edge as the pill rolls up
    (`--roll-shift`, set by SiteLinks). With the menu open it steps back. */
 .site-bar-extra {
@@ -857,6 +857,15 @@
   .stacked-main { padding-top: 2.5rem; }
   .stacked-thumb { display: none; }
   .site-bar-extra { margin-right: 0.5rem; }
+  /* No room beside the menu: hidden from view, kept in the button's name. */
+  .ask-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .stacked-row { grid-template-columns: minmax(0, 1fr); }
   .stacked-row > .stacked-label { order: -1; margin-bottom: 0.5rem; }
   .stacked-wide-only { display: none; }

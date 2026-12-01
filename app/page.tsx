@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 
 import { LoopVideo } from "@/components/portfolio/loop-video";
 import { HomePreview, type PreviewItem } from "@/components/stacked/home-preview";
-import { AskLouieButton } from "@/components/stacked/ask-louie-button";
 import { Portrait } from "@/components/stacked/portrait";
 import { ContactLinks } from "@/components/stacked/site-links";
 import { StackedShell } from "@/components/stacked/stacked-shell";
@@ -131,7 +130,6 @@ const sectionTitle = "border-b border-border-default pb-3 text-meta text-foregro
 export default function Home() {
   return (
     <StackedShell
-      bar={<AskLouieButton />}
       aside={<>
         <Portrait size="lg" />
         <h1 className="mt-4 font-display text-name text-foreground">{profile.name}</h1>

@@ -59,7 +59,7 @@ function contactItems(itemClassName?: string, iconOnly = false) {
  * The roll follows the scroll directly: a `--roll` from 0 to 1 on the nav,
  * set each frame, drives the styles in globals.css. Under reduced motion it
  * snaps between the two ends. On a narrow canvas the menu keeps only the
- * pages; the contact links sit under Ask Louie (`ContactLinks`).
+ * pages; the contact links sit in the left column (`ContactLinks`).
  */
 function SiteLinks() {
   const pathname = usePathname();
@@ -84,9 +84,8 @@ function SiteLinks() {
     const nav = navRef.current;
     const scroller = nav?.closest<HTMLElement>("[data-canvas-scroll]");
     if (!nav || !scroller) return;
-    // A control beside the menu (`.site-bar-extra`, Ask Louie on the
-    // homepage) follows the pill's left edge as it rolls up, so no gap
-    // opens between the two. The pill's width is measured once and on a
+    // The control beside the menu (`.site-bar-extra`, Ask Louie) follows
+    // the pill's left edge as it rolls up, so no gap opens between the two. The pill's width is measured once and on a
     // resize, not per frame, so scrolling forces no layout.
     const extra = nav.parentElement?.querySelector<HTMLElement>(".site-bar-extra") ?? null;
     let span = 0;
