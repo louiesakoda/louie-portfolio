@@ -116,6 +116,7 @@ Louie's requests.
   column. The rows use the 40rem measure of the sections below.
 - **Ask Louie panel.** The "Paste a job description" card is now one small
   link under the starter questions. It stays because it is the only way
-  into the job comparison (spec §22).
+  into the job comparison (spec §22). The starter questions are pills,
+  not full-width rows.
 - **Thinking ring.** The arc is drawn inside the avatar's box and the photo
   steps in to 80%. Outside the box, the thread's scroll area cut it off.

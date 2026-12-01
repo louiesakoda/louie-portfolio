@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { ArrowRight, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 
 import { AiLouieComposer } from "@/components/ai/ai-louie-composer";
 import { AssistantAvatar } from "@/components/ai/assistant-avatar";
@@ -236,7 +236,7 @@ export function Greeting() {
 }
 
 /**
- * Empty-thread entry points: the starter questions as full-width rows,
+ * Empty-thread entry points: the starter questions as pills,
  * then the recruiter path as one quiet link (Louie, 2026-12-01: the card
  * crowded the panel, and the questions are the point). The link is the
  * only way into the job comparison (spec §22), so it stays.
@@ -270,7 +270,8 @@ function Suggestions({
   );
 }
 
-/** Starter questions as full-width rows (Plan 039), under a short label. */
+/** Starter questions as pills, under a short label (Louie, 2026-12-01;
+ *  they were full-width rows, Plan 039). */
 function QuestionRows({
   label,
   questions,
@@ -285,7 +286,7 @@ function QuestionRows({
   return (
     <div className="flex flex-col gap-2">
       <SectionLabel>{label}</SectionLabel>
-      <ul className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle">
+      <ul className="flex flex-wrap gap-2">
         {questions.map((question) => (
           <li key={question.slug}>
             <button
@@ -295,10 +296,11 @@ function QuestionRows({
                 track("ai_prompt_chip_clicked", { chip: question.slug });
                 onSelect(question.text);
               }}
-              className="group flex w-full items-center justify-between gap-3 rounded-xs py-3 text-left text-body text-foreground focus-ring transition-colors duration-(--duration-fast) hover:text-foreground-muted disabled:pointer-events-none disabled:opacity-60"
+              // A pill. `rounded-field`, not a full round: a question that
+              // wraps to two lines keeps its corners clear of the text.
+              className="rounded-field border border-border-default bg-surface px-3.5 py-2 text-left text-body-sm text-foreground focus-ring transition-colors duration-(--duration-fast) hover:border-border-strong hover:bg-surface-muted active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
             >
               {question.text}
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-foreground-muted transition-transform duration-(--duration-fast) group-hover:translate-x-0.5" />
             </button>
           </li>
         ))}
