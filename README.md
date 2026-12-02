@@ -150,3 +150,11 @@ Louie's request: the homepage type polish, on the rest of the site.
   `text-wrap: pretty`.
 - **About body size.** All running text on About is `text-body-lg`. The
   Resume stays at `text-body`; it is a dense page.
+
+## All-American wording, December 1, 2026
+
+A fact check of the About page found one claim out of date. "The only
+unanimous Consensus All-American in program history" was true in 2008.
+Utah has had four more since (2015, 2016, 2022, 2025). About, the Resume
+page, the resume PDF, and the Ask Louie evidence entry now say "the
+program's first". Louie approved the change.
