@@ -16,7 +16,7 @@ function AskLouieButton({ detail, className }: { detail?: string; className?: st
     <AskLouieTrigger
       variant="primary"
       label={detail ? <>Ask<span className="ask-detail"> {detail}</span></> : undefined}
-      className={cn("ask-pill w-fit rounded-full", className)}
+      className={cn("ask-pill w-fit rounded-full font-display font-medium", className)}
     />
   );
 }

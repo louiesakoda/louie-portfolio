@@ -120,3 +120,19 @@ Louie's requests.
   not full-width rows.
 - **Thinking ring.** The arc is drawn inside the avatar's box and the photo
   steps in to 80%. Outside the box, the thread's scroll area cut it off.
+
+## Homepage type polish, December 1, 2026
+
+From a type audit of the homepage; Louie approved the mock.
+
+- **Ask Louie.** The pill label is Inter medium, the same as the menu
+  beside it.
+- **Last lines.** The intro and the project paragraphs use
+  `text-wrap: pretty`, so a paragraph does not end on one stray word.
+  "More about me" does not break across lines. A browser without
+  `text-wrap: pretty` keeps the old line breaks.
+- **Section titles.** "Work I'm proud of", "Other projects", and "Where
+  I've worked" are small Inter capitals (`text-label`), the same as a
+  case study eyebrow.
+- **One body size.** The intro is `text-body-lg`, the same as the project
+  paragraphs.

@@ -88,7 +88,7 @@ function ProjectRow({ row }: { row: Row }) {
   return (
     <article data-preview-id={row.id} className="group stacked-row relative border-b border-border-default py-8">
       <div>
-        <p className="text-body-lg text-foreground-muted">{row.blurb}</p>
+        <p className="text-body-lg text-pretty text-foreground-muted">{row.blurb}</p>
         {/* The loop's pause button sits above the stretched link. */}
         <div className="stacked-inline-media shot-mat mt-5 [&_button]:z-10">
           <div className="shot overflow-hidden">
@@ -123,9 +123,9 @@ function ProjectRow({ row }: { row: Row }) {
   );
 }
 
-// Section titles are the meta label (`SectionLabel`), smaller than the
-// project names, so a title does not read as one more project.
-const sectionTitle = "border-b border-border-default pb-3 text-meta text-foreground-quiet";
+// Section titles are small Inter capitals, the same as a case study
+// eyebrow, so a title does not read as one more project.
+const sectionTitle = "border-b border-border-default pb-3 font-display text-label font-medium uppercase text-foreground-quiet";
 
 export default function Home() {
   return (
@@ -134,7 +134,7 @@ export default function Home() {
         <Portrait size="lg" />
         <h1 className="mt-4 font-display text-name text-foreground">{profile.name}</h1>
         <p className="mt-2 font-display text-heading-md font-medium text-foreground">{roleFirst}{roleRest ? <><br />&amp; {roleRest}</> : null}</p>
-        <p className="mt-6 max-w-[24rem] text-body text-foreground-muted">{introLine} <InlineLink href="/about">More about me</InlineLink></p>
+        <p className="mt-6 max-w-[24rem] text-body-lg text-pretty text-foreground-muted">{introLine} <InlineLink href="/about" className="whitespace-nowrap">More about me</InlineLink></p>
         <HomePreview items={previews} />
         <ContactLinks className="mt-6" />
       </>}
