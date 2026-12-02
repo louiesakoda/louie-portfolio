@@ -67,7 +67,7 @@ export default function AiSystemsPage() {
         <h1 className="mt-5 max-w-[20ch] font-display text-display-lg text-balance text-foreground">
           The decisions behind the AI, not the models behind it
         </h1>
-        <p className="mt-6 max-w-[62ch] text-body-lg text-foreground-muted">
+        <p className="mt-6 max-w-[62ch] text-body-lg text-pretty text-foreground-muted">
           These examples connect model behavior to human judgment: interpreting
           a prediction, reviewing a draft, asking for better help, or inheriting
           a decision. Each links to its evidence and limitations.

@@ -23,10 +23,10 @@ export function AboutActions() {
   ];
   return <section aria-labelledby="about-next-heading" className="mt-16 border-t border-foreground pt-6">
     <h2 id="about-next-heading" className="font-display text-heading-lg text-foreground">Let’s start a conversation.</h2>
-    <p className="mt-3 max-w-[34rem] text-body text-foreground-muted">Take a look through some of my work, or reach out if you’re building something interesting.</p>
+    <p className="mt-3 max-w-[34rem] text-body-lg text-pretty text-foreground-muted">Take a look through some of my work, or reach out if you’re building something interesting.</p>
     <div className="mt-8 grid gap-8 sm:grid-cols-2">
       {groups.filter(group => group.items.length).map(group => <div key={group.title}>
-        <h3 className="border-b border-border-default pb-2 text-meta text-foreground-quiet">{group.title}</h3>
+        <h3 className="border-b border-border-default pb-2 font-display text-label font-medium uppercase text-foreground-quiet">{group.title}</h3>
         <ul>
           {group.items.map(({ label, href }) => <li key={label}>
             <Link href={href} className={row} {...(href.startsWith("https:") ? { target: "_blank", rel: "noreferrer noopener" } : {})}>

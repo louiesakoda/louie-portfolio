@@ -121,7 +121,7 @@ export default async function ExperimentPage({
 
         {experiment.summary ? (
           <>
-            <p className="mt-6 max-w-[62ch] text-body-lg text-foreground-muted">
+            <p className="mt-6 max-w-[62ch] text-body-lg text-pretty text-foreground-muted">
               {experiment.summary}
             </p>
             {experiment.brief ? <CaseStudyBrief brief={experiment.brief} className="mt-8" /> : null}

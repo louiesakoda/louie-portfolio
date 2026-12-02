@@ -136,3 +136,17 @@ From a type audit of the homepage; Louie approved the mock.
   case study eyebrow.
 - **One body size.** The intro is `text-body-lg`, the same as the project
   paragraphs.
+
+## Type polish on the other pages, December 1, 2026
+
+Louie's request: the homepage type polish, on the rest of the site.
+
+- **Labels.** `SectionLabel` is small Inter capitals (`text-label`), the
+  same as a case study eyebrow. This covers the page labels, the Resume
+  section labels, diagram titles, and the labels in the Ask Louie panel.
+  "How I work", "Where I've worked", and the link group titles on About
+  use the same style.
+- **Last lines.** Page intros and case study prose use
+  `text-wrap: pretty`.
+- **About body size.** All running text on About is `text-body-lg`. The
+  Resume stays at `text-body`; it is a dense page.
