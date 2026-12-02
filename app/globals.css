@@ -852,6 +852,8 @@
    whole column. */
 .case-prose > :is(p, ul, ol, h3, h4, blockquote) {
   max-width: 40rem;
+  /* No stray single word on a paragraph's last line. */
+  text-wrap: pretty;
 }
 
 @container canvas (width <= 820px) {

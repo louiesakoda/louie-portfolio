@@ -27,7 +27,7 @@ export default function ExperimentsIndex() {
         <h1 className="mt-5 max-w-[18ch] font-display text-display-lg text-balance text-foreground">
           Small things, built to find out
         </h1>
-        <p className="mt-6 max-w-[62ch] text-body-lg text-foreground-muted">
+        <p className="mt-6 max-w-[62ch] text-body-lg text-pretty text-foreground-muted">
           Short prototypes for questions that are easier to answer by building
           than by arguing. Each is an exploration rather than a finished
           demonstration. The status on every card says where it actually

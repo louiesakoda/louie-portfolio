@@ -27,7 +27,7 @@ export default function WritingIndex() {
           Notes on building AI products
         </h1>
 
-        <p className="mt-6 max-w-[62ch] text-body-lg text-foreground-muted">
+        <p className="mt-6 max-w-[62ch] text-body-lg text-pretty text-foreground-muted">
           Nothing published here yet. Until there is, the case studies carry the
           thinking — they are written as arguments rather than walkthroughs.
         </p>
