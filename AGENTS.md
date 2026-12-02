@@ -90,7 +90,7 @@ into a menu button as the page scrolls; on a narrow canvas it keeps only
 the pages, and the contact links sit at the end of the left column. Pages start 9rem
 down (`.stacked-main`) to leave room under it.
 There is no other header, and no footer. Pages other than the homepage and case studies get the standard
-column through `Canvas` (`PageAside`). Ask Louie is an ink pill, the one
+column through `Canvas` (`PageAside`). Ask Louie is an ink pill in Inter, the one
 filled control on a page, beside the menu on every page (Louie,
 2026-11-30). On a case study it reads "Ask about this project"; a narrow
 canvas shows "Ask" and keeps the full name for assistive tech. Text sits
