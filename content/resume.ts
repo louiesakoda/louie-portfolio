@@ -4,7 +4,9 @@
  *
  * Source: Louie's master resume of 2026-11-09
  * (Louie_Sakoda_Master_Resume_110926.pdf), supplied 2026-11-25. Headline,
- * summary, roles and skills follow it word for word. Education periods,
+ * summary, roles and skills follow it word for word, except the years:
+ * the site keeps 14+ years (Louie, 2026-12-04; confirmed 2026-09-19), where
+ * the master says 10+. Education periods,
  * the GPA note and the "additional" line come from his earlier resumes; the
  * master does not contradict them. The downloadable PDF is generated from
  * this same structure (scripts/render-resume.py).
@@ -54,7 +56,7 @@ export const resume: Resume = {
   headline: "Senior Product Designer | AI Products, Complex Systems & Design Systems",
 
   summary:
-    "Product designer with 10+ years designing complex, multi-sided products in education, AI, and workflow software. At Offboard, I design and build AI products end to end: LUMO, a career agent with tool calls, a real-time voice mode, and human checkpoints; the eval system that gates every agent change; the design systems; and the visitor-to-member journey. Before that, I spent nine years as Lead UX Designer at CK-12, designing student, teacher, and administrator experiences for a platform serving 20M+ users, including Flexi, an LLM tutor, teacher analytics, and the 2.0 design system. I prototype and ship in working code with Claude Code, Codex, and Cursor.",
+    "Product designer with 14+ years designing complex, multi-sided products in education, AI, and workflow software. At Offboard, I design and build AI products end to end: LUMO, a career agent with tool calls, a real-time voice mode, and human checkpoints; the eval system that gates every agent change; the design systems; and the visitor-to-member journey. Before that, I spent nine years as Lead UX Designer at CK-12, designing student, teacher, and administrator experiences for a platform serving 20M+ users, including Flexi, an LLM tutor, teacher analytics, and the 2.0 design system. I prototype and ship in working code with Claude Code, Codex, and Cursor.",
 
   roles: [
     {
@@ -155,7 +157,7 @@ export const resume: Resume = {
   ],
 
   additional: [
-    "Former professional football player in the CFL. At the University of Utah, the only unanimous Consensus All-American in program history (2008) and a first-team Academic All-American.",
+    "Former professional football player in the CFL. At the University of Utah, the program's first unanimous Consensus All-American (2008) and a first-team Academic All-American.",
   ],
 
   pdfPath: "/resume/louie-sakoda-resume.pdf",

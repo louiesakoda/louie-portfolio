@@ -1359,7 +1359,9 @@ in `plans/053-ghost-facts.md`.
   Sentry, LUMO, Bench on the homepage; the family strip puts the parent,
   LUMO, first.
 - **Resume.** The page and the PDF follow Louie's master resume of
-  2026-11-09: new headline, summary, bullets and skills.
+  2026-11-09: new headline, summary, bullets and skills. The years stay at
+  14+ (Louie, 2026-12-04), where the master says 10+. The All-American line
+  keeps main's wording, "the program's first" (PR 31).
 - **Not done.** The band re-measure: the read-only database login cannot
   read ghost check rows, and a read with the service key was refused by the
   session's safety check. Usage numbers stay off the site.

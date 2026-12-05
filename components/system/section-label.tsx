@@ -16,9 +16,9 @@ function SectionLabel({
     <p
       data-slot="section-label"
       className={cn(
-        // Plan 037: sentence case, sans. Stacked redesign: the meta style,
-        // the same as the label over a case study title.
-        "text-meta text-foreground-quiet",
+        // Small Inter capitals, the same as a case study eyebrow and the
+        // homepage section titles (type polish, 2026-12-01).
+        "font-display text-label font-medium uppercase text-foreground-quiet",
         className,
       )}
       {...props}

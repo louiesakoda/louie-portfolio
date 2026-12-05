@@ -46,13 +46,14 @@ export const profile = {
    * Offboard, the product areas he built, CK-12's diagnostic and content
    * tools) are Louie-supplied in that text. Football honors confirmed by
    * Louie from his University of Utah player page, 2026-09-30: 2008
-   * unanimous Consensus All-American (the only one in Utah football
-   * history) and 2008 first-team Academic All-America.
+   * unanimous Consensus All-American (the first in Utah football
+   * history; four more followed by 2025, so "the only" was corrected
+   * to "the first" on 2026-12-01) and 2008 first-team Academic All-America.
    */
   about: {
     headline: "I design AI products, and I build them.",
     intro: [
-      "I’ve spent more than a decade designing products that help people make complicated decisions. A teacher trying to understand what a student needs next. A student stuck on a problem. A job seeker trying to figure out which opportunity is worth pursuing.",
+      "I’ve spent more than a decade designing products that help people make complicated decisions and be able to act on them. A teacher trying to understand what a student needs next. A student stuck on a problem. A job seeker trying to figure out which opportunity is worth pursuing.",
       "The common thread is turning a lot of information, uncertainty, and complexity into something that feels clear.",
       "Today I lead product and technology at Offboard, where I design, prototype, and build AI systems for people navigating career transitions. I’m still a designer first. I just work much closer to the code now.",
     ],
@@ -112,7 +113,7 @@ export const profile = {
       },
     ],
     before: [
-      "Before any of that, I played football at the University of Utah, where I became the only unanimous Consensus All-American in the program’s history and an Academic All-American. Then I played professionally in the CFL.",
+      "Before any of that, I played football at the University of Utah, where I became the program’s first unanimous Consensus All-American and an Academic All-American. Then I played professionally in the CFL.",
       "Football and product design have more in common than I expected. You prepare obsessively, make decisions with incomplete information, adjust constantly, and eventually have to ship.",
     ],
     next: {

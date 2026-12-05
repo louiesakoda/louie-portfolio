@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { ArrowRight, ChevronRight, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 
 import { AiLouieComposer } from "@/components/ai/ai-louie-composer";
 import { AssistantAvatar } from "@/components/ai/assistant-avatar";
@@ -236,10 +236,10 @@ export function Greeting() {
 }
 
 /**
- * Empty-thread entry points (Plan 039): the recruiter path as one card, then
- * the three starter questions as full-width rows. Rows beat wrapping pills
- * here: every option lines up, reads as a real button, and has a large
- * target.
+ * Empty-thread entry points: the starter questions as pills,
+ * then the recruiter path as one quiet link (Louie, 2026-12-01: the card
+ * crowded the panel, and the questions are the point). The link is the
+ * only way into the job comparison (spec §22), so it stays.
  */
 function Suggestions({
   questions,
@@ -253,33 +253,25 @@ function Suggestions({
   disabled: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-5">
-      {/* Spec §22's recruiter entry point: the one option that opens a
-          dialog rather than sending a question. */}
+    <div className="flex flex-col gap-4">
+      <QuestionRows label={label} questions={questions} onSelect={onSelect} disabled={disabled} />
       <JobDescriptionTrigger
         trigger={
           <button
             type="button"
-            className="group flex w-full items-center gap-3.5 rounded-lg border border-border-default bg-surface p-3.5 text-left focus-ring transition-colors duration-(--duration-fast) hover:border-border-strong"
+            className="focus-ring inline-flex w-fit items-center gap-1.5 rounded-xs py-0.5 text-body-sm text-foreground-muted underline decoration-accent-line decoration-1 underline-offset-[0.2em] transition-colors duration-(--duration-fast) hover:text-accent-hover"
           >
-            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent-foreground">
-              <FileText className="size-5" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-body font-semibold text-foreground">Paste a job description</span>
-              <span className="text-body-sm text-foreground-muted">Compare it with the evidence here, including where it falls short.</span>
-            </span>
-            <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-foreground-muted transition-transform duration-(--duration-fast) group-hover:translate-x-0.5" />
+            <FileText aria-hidden="true" className="size-3.5 shrink-0" />
+            Paste a job description
           </button>
         }
       />
-
-      <QuestionRows label={label} questions={questions} onSelect={onSelect} disabled={disabled} />
     </div>
   );
 }
 
-/** Starter questions as full-width rows (Plan 039), under a short label. */
+/** Starter questions as pills, under a short label (Louie, 2026-12-01;
+ *  they were full-width rows, Plan 039). */
 function QuestionRows({
   label,
   questions,
@@ -294,7 +286,7 @@ function QuestionRows({
   return (
     <div className="flex flex-col gap-2">
       <SectionLabel>{label}</SectionLabel>
-      <ul className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle">
+      <ul className="flex flex-wrap gap-2">
         {questions.map((question) => (
           <li key={question.slug}>
             <button
@@ -304,10 +296,11 @@ function QuestionRows({
                 track("ai_prompt_chip_clicked", { chip: question.slug });
                 onSelect(question.text);
               }}
-              className="group flex w-full items-center justify-between gap-3 rounded-xs py-3 text-left text-body text-foreground focus-ring transition-colors duration-(--duration-fast) hover:text-foreground-muted disabled:pointer-events-none disabled:opacity-60"
+              // A pill. `rounded-field`, not a full round: a question that
+              // wraps to two lines keeps its corners clear of the text.
+              className="rounded-field border border-border-default bg-surface px-3.5 py-2 text-left text-body-sm text-foreground focus-ring transition-colors duration-(--duration-fast) hover:border-border-strong hover:bg-surface-muted active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
             >
               {question.text}
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-foreground-muted transition-transform duration-(--duration-fast) group-hover:translate-x-0.5" />
             </button>
           </li>
         ))}

@@ -79,3 +79,82 @@ docs/         build log
 
 [`docs/build-log.md`](docs/build-log.md) records each deviation from the
 spec and each revision after launch, with its date and reason.
+
+## Work-first homepage, menu, and case study labels, November 30, 2026
+
+Louie's choices, from mock-ups on the local site.
+
+- **Homepage.** The work is the first thing in the right column. The intro
+  is one sentence in the left column, under the role, with "More about me".
+  The role is set in Inter and breaks before the ampersand. The Offboard
+  link under the role is removed. Ask Louie sits beside the menu on the
+  homepage; other pages keep it under the name. Each project row has a
+  small picture under its name where the row does not show its screenshot
+  inline.
+- **Menu.** Inter, not the serif. Pages are words. LinkedIn and GitHub are
+  marks with no visible label, after a thin line. Book a Call is words.
+- **Case studies.** A section's label ("Decision 03") is an eyebrow above
+  its title, not a label in a right-hand column. Prose and section titles
+  use a 40rem measure (was 34rem). The brief keeps its two columns.
+- **Intro wording.** Louie's first intro sentence now ends "and be able to
+  act on them." (homepage and About).
+
+## Ask Louie beside the menu on every page, November 30, 2026
+
+Louie's choice, after the homepage change. Ask Louie sits beside the menu
+at the top right of every page, not under the name. On a case study it
+reads "Ask about this project". On a narrow canvas a case study shows
+"Ask", because the full label does not fit beside the menu; the button
+keeps its full accessible name.
+
+## Brief headings, a calmer Ask panel, and the thinking ring, December 1, 2026
+
+Louie's requests.
+
+- **Case study brief.** Problem, What I did, and Result are headings over
+  their text (Inter, `text-heading-md`), not small labels in a side
+  column. The rows use the 40rem measure of the sections below.
+- **Ask Louie panel.** The "Paste a job description" card is now one small
+  link under the starter questions. It stays because it is the only way
+  into the job comparison (spec §22). The starter questions are pills,
+  not full-width rows.
+- **Thinking ring.** The arc is drawn inside the avatar's box and the photo
+  steps in to 80%. Outside the box, the thread's scroll area cut it off.
+
+## Homepage type polish, December 1, 2026
+
+From a type audit of the homepage; Louie approved the mock.
+
+- **Ask Louie.** The pill label is Inter medium, the same as the menu
+  beside it.
+- **Last lines.** The intro and the project paragraphs use
+  `text-wrap: pretty`, so a paragraph does not end on one stray word.
+  "More about me" does not break across lines. A browser without
+  `text-wrap: pretty` keeps the old line breaks.
+- **Section titles.** "Work I'm proud of", "Other projects", and "Where
+  I've worked" are small Inter capitals (`text-label`), the same as a
+  case study eyebrow.
+- **One body size.** The intro is `text-body-lg`, the same as the project
+  paragraphs.
+
+## Type polish on the other pages, December 1, 2026
+
+Louie's request: the homepage type polish, on the rest of the site.
+
+- **Labels.** `SectionLabel` is small Inter capitals (`text-label`), the
+  same as a case study eyebrow. This covers the page labels, the Resume
+  section labels, diagram titles, and the labels in the Ask Louie panel.
+  "How I work", "Where I've worked", and the link group titles on About
+  use the same style.
+- **Last lines.** Page intros and case study prose use
+  `text-wrap: pretty`.
+- **About body size.** All running text on About is `text-body-lg`. The
+  Resume stays at `text-body`; it is a dense page.
+
+## All-American wording, December 1, 2026
+
+A fact check of the About page found one claim out of date. "The only
+unanimous Consensus All-American in program history" was true in 2008.
+Utah has had four more since (2015, 2016, 2022, 2025). About, the Resume
+page, the resume PDF, and the Ask Louie evidence entry now say "the
+program's first". Louie approved the change.
