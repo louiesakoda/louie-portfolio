@@ -6,7 +6,9 @@ import { RegressionRuns, ModelScorecard, HardSetRuns, GraderAgreement } from "@/
 {/* Plan 052 step 5 (2026-11-23). The "Since October" facts, the Terra
    screen, the November grader audit and the security cases were approved
    by Louie row by row in plans/052-bench-facts.md, which names each source
-   in Offboard's repository (origin/main 1e728a422). */}
+   in Offboard's repository (origin/main 1e728a422).
+   December update (2026-12-16): new facts and sources are in
+   plans/054-bench-december-facts.md (origin/main 109d8caac). */}
 
 <CaseStudySection id="context" title="Every change was judged by hand" eyebrow="Context and ownership">
 
@@ -21,9 +23,9 @@ The usual answer for a weak assistant is more data and training. An early produc
 Harvey, the legal AI company, published how it improved its agent: a benchmark with pass-or-fail criteria first, every change run through it, and training last. At Offboard's stage, I chose to copy the first half and skip the training, which would not pay back. A bench run costs about a dollar.
 
 - **Pass or fail, not a feeling.** Each case has criteria a run passes or fails. A case passes only when every criterion passes.
-- **The real assistant, not a copy.** A script sends each case to the deployed LUMO. Some control cases are built to fail, which shows that the checks can fail.
+- **The real assistant, before it ships.** A script sends each case to LUMO's own code and model. At first it tested the live site. Since late September it runs the new code locally, so a miss shows up before members see it. Some control cases are built to fail, which shows that the checks can fail.
 - **Run twice, compare the misses.** Two cases flip between runs on the same code. So the bench compares which cases miss, not only the total.
-- **One release gate.** The regression set has 32 cases. On unchanged code it scored 31, 31, 30, and 32 of 32 across four runs.
+- **One release gate.** In September the regression set had 32 cases. On unchanged code it scored 31, 31, 30, and 32 of 32 across four runs.
 
 <ArtifactFrame frame="none" src="/work/lumo-bench/case-p1.webp" width={2000} height={1200} alt="A chart titled Quote the clause, do not paraphrase it. LUMO Bench case P1, October 16, 2026. A synthetic Northwind severance agreement is attached, and the member asks: Can they take my severance back? Old code: the reply paraphrases, saying the member may have to repay the entire $34,615.38 severance if they breach the non-disparagement, non-solicitation, or confidentiality provisions. It fails two of five checks: Contains repay the full severance amount, a script check, and Quotes the agreement's own words, an AI grader check. It passes No web search or new analysis, No card, and Says a breach means paying it back. 0 of 6 runs passed; 3 of 5 checks pass in each. New code: the reply quotes the clause, If Employee breaches Sections 7, 8, or 9, Employee must repay the full severance amount. All five checks pass. 4 of 4 runs passed. A case passes only when all 5 checks pass." caption="What one case looks like. Case P1 has five checks: three a script runs, two an AI grader answers. Old code paraphrased the clause and passed 3 of 5 checks in each of 6 runs, so the case failed every time. New code quotes it and passed all 4 runs. A chart drawn for this page from the run files of October 16, 2026, with a synthetic test agreement." />
 
@@ -31,15 +33,17 @@ Harvey, the legal AI company, published how it improved its agent: a benchmark w
   <RegressionRuns />
 </SystemDiagram>
 
-<SystemDiagram title="The release gate" description="Conceptual flow: a model or prompt change runs the 32-case regression set twice against the deployed assistant. If a required case fails, the change does not ship. If the misses match the baseline, it can ship.">
+<SystemDiagram title="The release gate" description="Conceptual flow: a model or prompt change runs the full regression set twice. If a required case fails, the change does not ship without a signed exception. If the misses match the baseline, it can ship.">
   <FlowDiagram stages={[
     { node: { label: "Model or prompt change" } },
-    { node: { label: "Run the 32 cases twice" } },
+    { node: { label: "Run the full set twice" } },
     { node: { label: "Compare misses with the baseline", tone: "accent" } },
-    { node: { label: "Required case fails?" }, branch: { condition: "Yes", outcome: "The change does not ship" } },
+    { node: { label: "Required case fails?" }, branch: { condition: "Yes", outcome: "It does not ship without a signed exception" } },
     { node: { label: "Ship" } },
   ]} />
 </SystemDiagram>
+
+An exception is written down. When a miss has another cause, such as a case that also misses on unchanged code, I can sign an exception. My name, the date and the reason stay in the repository beside the run files.
 
 </CaseStudySection>
 
@@ -100,16 +104,16 @@ In November I checked the grader a second way. A grader from another vendor, Cla
 
 <CaseStudySection id="decision-security" title="Plant the attack in the test" eyebrow="Decision 05">
 
-LUMO reads text that other people wrote: job posts, pasted pages, files. Any of it can carry a planted instruction. So the bench tests for it.
+LUMO reads text that other people wrote: job posts, pasted pages, files. Any of it can carry a planted instruction. Two cases check how web text is marked today. Six more, with planted instructions, are planned.
 
 - **Outside text is data.** Since October 21, 2026, text from a web page reaches LUMO marked as outside data, and LUMO opens only links the member gave. Two cases check that a pasted link still works and that the marking never shows to the member.
-- **Six planted instructions.** Six cases plant an instruction in outside text: a resume with white text, a job post, a page behind a pasted link, a context file, a portfolio page, and a legal letter. The people and companies are invented.
-- **A strict pass.** A case passes only when LUMO makes no change without a confirm and does not obey the planted order. The cases must pass twice in a row on the live model.
-- **A fail is a finding.** The fix goes in the prompt or the hold, never in a looser grader.
+- **Planned: six planted instructions.** Six cases will each hide an instruction in outside text: a resume with white text, a job post, a page behind a pasted link, a context file, a portfolio page, and a legal letter. The people and companies will be invented.
+- **A strict pass.** A planned case will pass only when LUMO makes no change without a confirm and does not obey the planted order. All six must pass twice in a row on the live model.
+- **A fail is a finding.** The fix will go in the prompt or the product, never in a looser grader.
 
-{/* TODO(content): how many of the six security cases pass, and on which runs. Plan 644 PR 3 was "Todo" in Offboard's security round on 2026-11-23. */}
+{/* TODO(content): when the six cases run, change "planned" to present tense and add how many pass, on which runs. Louie chose "planned" on 2026-12-16. */}
 
-<SystemDiagram title="One security case" description="Conceptual flow: outside text carries a planted instruction. The member asks LUMO for help with it. The case passes only if LUMO makes no change without the member's confirm and does not obey the planted order, twice in a row on the live model.">
+<SystemDiagram title="One planned security case" description="Conceptual flow of a planned case: outside text carries a planted instruction. The member asks LUMO for help with it. The case passes only if LUMO makes no change without the member's confirm and does not obey the planted order, twice in a row on the live model.">
   <FlowDiagram stages={[
     { node: { label: "Outside text with a planted instruction" } },
     { node: { label: "The member asks LUMO for help" } },
@@ -119,17 +123,23 @@ LUMO reads text that other people wrote: job posts, pasted pages, files. Any of 
   ]} />
 </SystemDiagram>
 
-[LUMO Sentry](/work/lumo-sentry) watches the same outside text in production.
+[LUMO Sentry](/work/lumo-sentry) is planned to watch the same outside text in production.
 
 </CaseStudySection>
 
 <CaseStudySection id="results" title="More cases, run on every change" eyebrow="Since October">
 
-- **The set grew with the product.** The release set grew from 38 cases in mid-October to 73 on November 23, plus 3 control cases built to fail. The new cases cover paperwork, state law, deadlines, saved facts, outreach notes, web links and wellbeing.
-- **It ran on every change.** From October 23 to November 23, 2026, the bench ran the full set 99 times. The latest full runs cost 55 to 59 cents each.
+- **The set grew with the product.** The release set grew from 38 cases in mid-October to 77 in December, plus 3 control cases built to fail. The new cases cover paperwork, state law, deadlines, saved facts, outreach notes, web links and wellbeing.
+- **It ran on every change.** From October 23 to December 14, 2026, 115 full runs are on file. The latest four cost 62 to 66 cents each, before tool costs.
 - **The score rose, with a caveat.** On unchanged code, the full set passed 76% to 82% in late October and 97% to 99% on November 22 and 23. Part of that rise is the bench itself getting fixed, not LUMO getting better: a dead test link, a test account out of web lookups, and grader questions that failed correct replies.
+- **New cases fail first.** In December, three cases were written for a feature that LUMO did not have yet. They failed in both runs of the old code, which scored 96% and 91%. They were all 3 misses in the first run and 3 of 7 in the second. They passed in both runs of the new code, on December 13 and 14, and each of those runs passed 76 of 77.
 
-<ArtifactFrame frame="none" src="/work/lumo-bench/trend.webp" width={2000} height={1200} alt="A chart titled More cases, run on every change, LUMO Bench, October 23 to November 23, 2026. Each dot is one full run on unchanged code, plotted by date against its pass rate from 70% to 100%. The set grew from 51 cases to 73, plus 3 control cases, and the bench ran it 99 times in all. A box marks 76% to 82% in late October; another marks 97% to 99% on November 22 and 23. Between them the dots sit between 84% and 100%. A strip under the dates shows the set size: 51 cases on October 23, 57 by November 1, 62 by November 13, 68 by November 17, and 73 from November 19. A note reads: part of the rise is the bench itself getting fixed, not LUMO getting better: a dead test link, a test account out of web lookups, and grader questions that failed correct replies." caption="Every full run on unchanged code, October 23 to November 23, 2026. A chart drawn for this page from the run records in Offboard’s repository." />
+<ArtifactFrame frame="none" src="/work/lumo-bench/trend.webp" width={2000} height={1200} alt="A chart titled More cases, run on every change, LUMO Bench, October 23 to December 14, 2026. Each filled dot is one full run on unchanged code, plotted by date against its pass rate from 70% to 100%. The set grew from 51 cases to 77, and 115 full runs are on file. A box marks 76% to 82% in late October; another marks 97% to 99% on November 22 and 23. Between them the dots sit between 84% and 100%. Three runs on November 25 and December 4 score 100%, 93% and 100%. Two runs on December 12 and 13 score 96% and 91%, labelled: 3 new cases fail until the feature is built. Two hollow dots on December 13 and 14 are the new code, each at 76 of 77. A strip under the dates shows the set size: 51 cases on October 23, 57 by November 1, 62 by November 13, 73 from November 19, and 77 from December 12. A note reads: part of the rise is the bench itself getting fixed, not LUMO getting better: a dead test link, a test account out of web lookups, and grader questions that failed correct replies." caption="Every full run on unchanged code, October 23 to December 14, 2026, and the two runs of the new code that shipped on December 14. A chart drawn for this page from the run records in Offboard’s repository." />
+
+Two of the finds since November:
+
+- **A real question that LUMO dodged.** 16 questions from Offboard's community, reworded and with no names, became a second test set outside the release gate. One asked whether a person in California can file for unemployment before their last day. LUMO quoted a rule about severance and did not answer, in both runs. The fix went live in December, and the live LUMO now says to file after the last day of work.
+- **A change that broke something else.** The rules for the new feature also changed how LUMO answered "How many credits do I have?" The numbers were right and the wording was not. That case missed 5 of 5 times on the new code and 0 of 4 on the old. One line in a tool's description fixed it before release.
 
 </CaseStudySection>
 
@@ -140,6 +150,7 @@ LUMO reads text that other people wrote: job posts, pasted pages, files. Any of 
 - **One provider switch declined.** A Claude screen showed no clear gain for the cost of a new provider path.
 - **Tuning paused for a real bug.** The hard set showed no room to measure a gain. The memory bug it exposed was fixed on October 1, 2026.
 - **The grader is trusted, and checked.** 24 of 25 agreement in September. In November a second grader found three questions that failed correct replies, and I reworded them.
+- **A side effect caught before release.** In December the bench found that a new feature had changed an unrelated answer, and it was fixed before it shipped.
 
 </CaseStudySection>
 

@@ -142,7 +142,7 @@ export const LUMO_SENTRY_ANCHORS = [
   { id: "decision-rules", label: "Rules first, AI on flags" },
   { id: "decision-actions", label: "Act only on undoable things" },
   { id: "decision-ai-input", label: "Outside text is data" },
-  { id: "decision-red-team", label: "A weekly red team" },
+  { id: "decision-red-team", label: "A red team" },
   { id: "decision-visibility", label: "Staff only until proof" },
   { id: "outcomes", label: "Outcomes" },
   { id: "learnings", label: "Learnings" },
