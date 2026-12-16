@@ -10,15 +10,21 @@ import { cn } from "@/lib/utils";
 
 /**
  * The write-tool rule from Sprint 402, as something to try. Pick a message
- * and see which of LUMO's ten tools the model is offered, which one it
- * calls, and what the member sees. On a tracker request the card waits for
- * a click: the tracker changes only on Confirm.
+ * and see which tools the model is offered, which one it calls, and what the
+ * member sees. On a tracker request the card waits for a click: the tracker
+ * changes only on Confirm. The two drafting tools sit outside the gate,
+ * because asking for them is itself a writing request.
  *
- * The tool names are the real ones (`chat-with-lumo/toolDefinitions.ts`).
+ * The tool names are the real ones (`chat-with-lumo/toolDefinitions.ts` and
+ * the tool list in `chat-with-lumo/index.ts`, read at origin/main on
+ * 2026-12-15). The write list is every write tool all members have; a ninth,
+ * `propose_debrief_save`, is in beta and left out. The read list shows 8 of
+ * about 20, and says so.
  * The messages are examples of each kind of turn, not member quotes.
  */
-const READ_TOOLS = ["web_search", "scrape_webpage", "get_upcoming_interviews", "analyze_ghost_job", "list_applications", "get_application"] as const;
-const WRITE_TOOLS = ["create_application", "update_application", "create_contact", "create_application_with_interview"] as const;
+const READ_TOOLS = ["get_upcoming_interviews", "list_applications", "get_resume", "get_document", "search_jobs", "search_network", "layoff_deadlines", "web_search"] as const;
+const DRAFT_TOOLS = ["propose_resume_edit", "draft_paperwork_ask"] as const;
+const WRITE_TOOLS = ["create_application", "update_application", "create_application_with_interview", "create_contact", "update_contact", "log_outreach", "propose_context_update", "propose_fact_save"] as const;
 
 type Turn = {
   key: string;
@@ -27,7 +33,7 @@ type Turn = {
   writeOffered: boolean;
   calls: string | null;
   outcome: string;
-  card: boolean;
+  card: "tracker" | "resume" | null;
 };
 
 const TURNS: readonly Turn[] = [
@@ -37,8 +43,17 @@ const TURNS: readonly Turn[] = [
     kind: "Writing help",
     writeOffered: false,
     calls: null,
-    outcome: "LUMO rewrites the letter in the chat. The write tools are not offered, so no card can appear.",
-    card: false,
+    outcome: "LUMO rewrites the letter in the chat. The write tools are not offered, so no tracker card can appear.",
+    card: null,
+  },
+  {
+    key: "resume",
+    message: "Make the first line of my Acme role stronger.",
+    kind: "Resume edit",
+    writeOffered: false,
+    calls: "propose_resume_edit",
+    outcome: "LUMO suggests new wording for the line the person named. The resume changes only if they apply it.",
+    card: "resume",
   },
   {
     key: "track",
@@ -47,7 +62,7 @@ const TURNS: readonly Turn[] = [
     writeOffered: true,
     calls: "create_application",
     outcome: "The model calls a write tool. The tool returns a card. Nothing is saved yet.",
-    card: true,
+    card: "tracker",
   },
   {
     key: "prep",
@@ -56,7 +71,7 @@ const TURNS: readonly Turn[] = [
     writeOffered: true,
     calls: "get_upcoming_interviews",
     outcome: "LUMO reads the interview on file and answers. A read changes nothing.",
-    card: false,
+    card: null,
   },
 ];
 
@@ -104,8 +119,10 @@ export function ToolGate() {
       <div className="grid gap-5 @2xl/canvas:grid-cols-[1fr_1fr]">
         <div className="flex flex-col gap-3">
           <p className="font-mono text-system uppercase text-foreground-muted">Tools the model is offered · {active.kind}</p>
-          <p className="text-body-sm text-foreground-muted">Read</p>
+          <p className="text-body-sm text-foreground-muted">Read (8 of about 20)</p>
           <ul className="flex flex-wrap gap-1.5">{READ_TOOLS.map((name) => <Tool key={name} name={name} state={state(name, false)} />)}</ul>
+          <p className="text-body-sm text-foreground-muted">Draft</p>
+          <ul className="flex flex-wrap gap-1.5">{DRAFT_TOOLS.map((name) => <Tool key={name} name={name} state={state(name, false)} />)}</ul>
           <p className="text-body-sm text-foreground-muted">Write</p>
           <ul className="flex flex-wrap gap-1.5">{WRITE_TOOLS.map((name) => <Tool key={name} name={name} state={state(name, true)} />)}</ul>
         </div>
@@ -123,7 +140,16 @@ export function ToolGate() {
             >
               <LumoFace className="mt-1" />
               <div className="flex min-w-0 flex-1 flex-col gap-3">
-              {active.card ? (
+              {active.card === "resume" ? (
+                <div className="rounded-sm border border-border-default bg-surface-muted p-4">
+                  <p className="text-body-sm font-semibold text-foreground">Resume suggestion</p>
+                  <p className="mt-1 text-body-sm text-foreground-muted">One line, old and new wording side by side.</p>
+                  <span aria-hidden="true" className="mt-3 flex gap-2">
+                    <span className="rounded-full bg-accent-line px-3.5 py-1.5 text-body-sm font-semibold text-canvas">Apply</span>
+                    <span className="rounded-full border border-border-default px-3.5 py-1.5 text-body-sm text-foreground-muted">Keep original</span>
+                  </span>
+                </div>
+              ) : active.card === "tracker" ? (
                 <div className="rounded-sm border border-border-default bg-surface-muted p-4">
                   {confirmed ? (
                     <p className="flex items-center gap-2 text-body-sm font-semibold text-foreground">

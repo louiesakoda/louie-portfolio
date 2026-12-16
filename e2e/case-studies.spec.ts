@@ -261,6 +261,27 @@ test.describe("LUMO graphics", () => {
     await expect(gate.getByText("Added. The tracker changed only now.")).toBeVisible();
   });
 
+  test("a resume request gets a suggestion while the write tools stay off", async ({ page }) => {
+    await page.goto("/work/lumo");
+    const gate = page.locator("figure", { hasText: "Try it: what the model is offered" });
+    await gate.getByRole("button", { name: "Make the first line of my Acme role stronger." }).click();
+    await expect(gate.getByText("propose_resume_edit (called)")).toHaveCount(1);
+    await expect(gate.getByText("Resume suggestion")).toBeVisible();
+    await expect(gate.getByText("(not offered)")).toHaveCount(8);
+  });
+
+  test("the crisis check gives a fixed reply only on the clear level", async ({ page }) => {
+    await page.goto("/work/lumo");
+    const demo = page.locator("figure", { hasText: "Try it: two levels" });
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo.getByText("Answers as usual")).toBeVisible();
+    await demo.getByRole("button", { name: /200 applications and nothing/ }).click();
+    await expect(demo.getByText("If it ever feels like too much", { exact: false })).toBeVisible();
+    await demo.getByRole("button", { name: "A message that names suicide or self-harm" }).click();
+    await expect(demo.getByText("Not called")).toBeVisible();
+    await expect(demo.getByText("You don’t have to handle it alone.", { exact: false })).toBeVisible();
+  });
+
   test("the money switch hides every money fact but the offer's company and title", async ({ page }) => {
     await page.goto("/work/lumo");
     const toggle = page.getByRole("switch", { name: "Let LUMO use my money details" });
