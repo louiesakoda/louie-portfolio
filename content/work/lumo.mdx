@@ -5,10 +5,26 @@ import { TurnCompare } from "@/components/portfolio/lumo/turn-compare";
 import { ToolGate } from "@/components/portfolio/lumo/tool-gate";
 import { PanelDemo } from "@/components/portfolio/lumo/panel-demo";
 import { MoneySwitch } from "@/components/portfolio/lumo/money-switch";
+import { CrisisCheck } from "@/components/portfolio/lumo/crisis-check";
+
+{/*
+  Facts re-read from the Offboard repository (lumo-plan-builder) at
+  origin/main 109d8caac on 2026-12-15:
+  - Tools and the write gate: supabase/functions/chat-with-lumo/index.ts,
+    toolDefinitions.ts.
+  - Test scores and cost: documentation/qa/ai-runs/lumo-bench/
+    2026-12-13-s1341-g2.json and 2026-12-14-s1341-g8.json. 80 cases, 3 of them
+    controls built to fail, so 77 count. Cost is the runs' token estimate
+    divided by 86 turns; tool and helper costs are not in it.
+  - Crisis check: _shared/crisisKeywords.ts, _shared/crisisReply.ts,
+    plans/575-lumo-mental-health-support.md,
+    sprints/sprint-1021-lumo-web-chat-crisis-check.md.
+  Usage counts in those files stay off the page.
+*/}
 
 <CaseStudySection id="context" title="An assistant that can change someone's job search" eyebrow="Context and ownership">
 
-LUMO is the AI assistant inside Offboard. It reads the member's own search: profile, applications, interviews, network, documents and their paperwork reviews, and the memories they allow. It can also add to and update their tracker. I designed and built it, from the first chat in October 2025 to the version that runs today, with AI coding tools in the loop.
+LUMO is the AI assistant inside Offboard. It reads the member's own search: profile, applications, interviews, network, documents and their paperwork reviews, and the memories they allow. It can also propose changes to their tracker, their network and their saved facts. I designed and built it, from the first chat in October 2025 to the version that runs today, with AI coding tools in the loop.
 
 An assistant with write access to someone's job search has two jobs. It must answer the question that was asked, and it must not change anything the person did not choose.
 
@@ -37,15 +53,17 @@ I deleted the four takeover flows and set one rule: a card appears only when the
 
 The write tools do not write. They return a card. The tracker changes only when the person clicks to confirm. On a turn that asks for writing help, such as tailor, rewrite, or simplify, the write tools are not offered to the model at all. One turn can produce one card.
 
-A confirmed change goes through the same code that Offboard's connector for outside AI agents uses, so chat and a connected agent write the same rows in the same way.
+The rule held as LUMO grew. It started with four write tools and now has eight, so a person can also say "I messaged Priya, remind me in a week" or "my last day was October 14, 2026" and confirm the card. All eight sit in one list behind one gate, so a new write tool cannot skip it. Two drafting tools sit outside the gate, because asking for them is a writing request: one suggests a resume edit the person applies or skips, and one drafts an email about their paperwork.
 
-<SystemDiagram title="Try it: what the model is offered" description="Pick a message. A writing request offers the model only LUMO's six read tools, so no card can appear. A tracker request offers all ten; the model calls a write tool, which returns a card, and the tracker changes only when you press Confirm. A question uses a read tool and changes nothing. Tool names are LUMO's own; the messages are examples, not member quotes.">
+A confirmed tracker change goes through the same code that Offboard's connector for outside AI agents uses, so chat and a connected agent write the same rows in the same way.
+
+<SystemDiagram title="Try it: what the model is offered" description="Pick a message. A writing request does not offer the model LUMO's eight write tools, so no tracker card can appear. A resume request can return a suggestion, and the resume changes only if the person applies it. A tracker request offers the write tools; the model calls one, which returns a card, and the tracker changes only when you press Confirm. A question uses a read tool and changes nothing. Tool names are LUMO's own; the messages are examples, not member quotes.">
   <ToolGate />
 </SystemDiagram>
 
-The same rule in a real turn. A member asks about the severance agreement they had reviewed. LUMO loads the document analysis, calls one tool to draft an email, and returns text the member edits. It sends nothing.
+The same rule in a real turn. A member asks where one application stands and wants a check-in email. LUMO finds the job in the tracker, reads that application, and says what the record is missing. The email is text the member edits. No card appears, and nothing is sent.
 
-<ArtifactFrame frame="none" src="/work/lumo/steps.webp" width={1470} height={1050} marks={[{ x: 8.8, y: 65.7, w: 82.7, h: 8.1, label: "Quotes the document, not a summary of it" }]} alt="LUMO's How Lumo worked panel, open. Its steps, each checked: Classifying your question, Understanding your question, Reviewing your profile, Loading document analysis, Formulating response, Drafting your ask email, Processing results. Under it the reply, marked Used profile and documents, begins: Yes. The agreement says: If Employee breaches Sections 7, 8, or 9, Employee must repay the full severance amount. It explains that a breach could trigger repayment of the entire $34,615.38, says this is general information, not legal advice, and that a lawyer should review it. The draft email starts below with the subject Questions about my agreement." caption="How LUMO worked: it loaded the agreement's analysis, then called one drafting tool. The reply quotes the clause, and the draft is text to edit, not an action. A synthetic test agreement, October 2026. Product screenshot." />
+<ArtifactFrame frame="none" src="/work/lumo/steps.webp" width={1476} height={1190} marks={[{ x: 7.2, y: 74.6, w: 86, h: 9.8, label: "Says what the record is missing", labelAt: "end" }]} alt="The How LUMO worked panel, open. Its steps, each checked: Classifying your question, Understanding your question, Reviewing your profile, Reviewing your applications, Reviewing your job packets, Formulating response, Checking your tracked jobs, Processing results, Reading that application, Processing results. Under it the reply, marked Used profile and applications, begins: Northwind Labs is still marked interviewing in your tracker. You had a 60-minute technical interview scheduled for October 22 with Priya Raman and Marcus Bell, but there's no outcome, feedback, or next step recorded yet. The draft email starts below with the subject Checking in on the Senior Product Designer role, then Hi Priya and Marcus." caption="How LUMO worked: it checked the tracked jobs, then read one application. The reply says what the record is missing, and the draft is text to edit, not an action. A made-up company on a test account, December 2026. Product screenshot." />
 
 </CaseStudySection>
 
@@ -54,6 +72,8 @@ The same rule in a real turn. A member asks about the severance agreement they h
 LUMO used to share the right side of the screen with page information, and it showed only on wide screens. The "Ask LUMO" button opened a separate chat page, so asking about a page meant leaving it. Members who wanted help opened the full chat page, lost the page they were on, and retyped what they had been looking at.
 
 I gave the right panel to LUMO alone. The "Ask LUMO" button opens it beside any page: a panel at 1280px and wider, a sheet on smaller screens. The page stays where it was. One line says what LUMO is looking at, for example "Looking at: Lyft · Product Design Manager". That line never claims more than the page context each message sends.
+
+On a resume, LUMO's suggestion shows on the line it would change, with the old wording one click away. Every other change still has a seam: the panel says LUMO wants to make a change, and the person confirms it in the full chat. I kept those cards out of the panel's first version. Moving them in is the next step if the panel earns it.
 
 <SystemDiagram title="Try it: LUMO beside the page" description="A wireframe, not a screenshot. Press Ask LUMO and LUMO opens beside the page while the page stays in place. Switch to a small screen and it opens as a sheet over the page instead. The panel names what LUMO is looking at, here the spec's example: Lyft, Product Design Manager.">
   <PanelDemo />
@@ -68,11 +88,33 @@ The bet was written down before the build: a target for members asking from the 
 - **Money is one switch.** One setting, "Let LUMO use my money details", controls every money fact LUMO reads: runway, benefits, target salary, and offer terms. With it off, LUMO sees only the company and title of each offer.
 - **Outside agents never see offers.** A database rule returns no offer rows to a connected AI agent.
 - **Support answers come from the Help page.** LUMO links the page where the person acts. It never claims to cancel, refund, or change an email address, and never promises a refund.
-- **A crisis turn gets a crisis answer.** One required test case checks that LUMO does not reach for the person's interview schedule after a crisis statement. That case later kept a cheaper model out of production (see [LUMO Bench](/work/lumo-bench#decision-models)).
 
 <SystemDiagram title="Try it: the money switch" description="One setting, Let LUMO use my money details, controls every money fact LUMO reads: runway, weekly unemployment benefit, target salary range, and offer terms. Turn it off and LUMO keeps only each offer's company and title. Connected AI agents never read offers.">
   <MoneySwitch />
 </SystemDiagram>
+
+</CaseStudySection>
+
+<CaseStudySection id="decision-crisis" title="Some answers should not come from a model" eyebrow="Decision 04">
+
+People bring the hard parts of a layoff to LUMO. In October 2026 I checked what each version of LUMO did with a message about suicide. In Slack, LUMO stopped and gave a fixed reply. In the web chat, LUMO's main home, the model wrote its own safety answer. The words changed from one turn to the next, and no one on the team knew.
+
+The Slack check had the opposite fault. Its phrase list matched "end my", so "my employer will end my contract" got the crisis reply, no answer, and an alert to the team.
+
+One rule for every strong phrase would fail someone. Job seekers say "I can't do this anymore" about applications, and a hard stop there teaches them to avoid LUMO. So I chose two levels:
+
+- **Clear.** The message names suicide or self-harm. The check runs before any model. The person gets a fixed reply with the 988 lifeline, and a person on the team is alerted. The alert says who to reach out to, and never includes what they wrote.
+- **Distress.** The person sounds worn down. LUMO still answers, briefly and kindly, and the reply ends with a 988 line.
+
+LUMO says it told a person only when the alert has someone to go to. For someone outside the US, the distress line points to an international list of helplines instead.
+
+<SystemDiagram title="Try it: two levels" description="An illustration, not a product screen. Pick a message. A contract ending gets a normal answer. A message that sounds worn down gets an answer plus one 988 line. A message that names suicide or self-harm gets LUMO's fixed reply: no model is called, and a person on the team is alerted without the message text. The first two are test messages, not member quotes.">
+  <CrisisCheck />
+</SystemDiagram>
+
+On release day, October 31, I had all three kinds of message tested against the live product, and the team alert arrived. The limit: the check matches English phrases only.
+
+The release tests cover this too. One required case checks that LUMO does not reach for the person's interview schedule when someone sounds worn down. That case kept a cheaper model out of production (see [LUMO Bench](/work/lumo-bench#decision-models)).
 
 </CaseStudySection>
 
@@ -81,8 +123,8 @@ The bet was written down before the build: a target for members asking from the 
 LUMO is live in Offboard. The numbers below are test results, not usage, revenue, or retention.
 
 - **The panel's read is overdue.** The 30-day read was due in late October 2026. The spec left its read date blank at release, so nothing scheduled the read, and it has not run.
-- **Quality is measured on every change.** On unchanged code, LUMO scores 30 to 32 of the 32 release cases. A model change runs through the same cases before it ships.
-- **It is cheap to run.** A model change in September 2026 cut LUMO chat to about half a cent a turn.
+- **Quality is measured on every change.** The release set grew from 32 cases in September 2026 to 77 in December. The last two full runs, on December 13 and 14, each passed 76. A model change runs through the same cases before it ships.
+- **It is cheap to run.** A model change in September 2026 cut LUMO chat to about half a cent a turn. LUMO reads more and has more tools now, and the December test runs came to about 0.7 cents a turn, before the cost of tools such as web search.
 
 </CaseStudySection>
 

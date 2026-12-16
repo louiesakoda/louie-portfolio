@@ -543,9 +543,9 @@ export const evidence: EvidenceItem[] = [
     project: "offboard",
     title: "LUMO, the AI assistant inside Offboard",
     summary:
-      "LUMO reads a member's own job search and can add to and update their tracker. Louie designed and built it from October 2025.",
+      "LUMO reads a member's own job search and can propose changes to their tracker, network and saved facts. Louie designed and built it from October 2025.",
     detail:
-      "LUMO reads the member's profile, applications, interviews, network, documents and their paperwork reviews, and the memories they allow. In the case study's recording, it quotes a clause from a synthetic test agreement word for word and drafts an email asking to narrow it, sending nothing. Because it has write access to the tracker, it has two jobs: answer the question that was asked, and change nothing the person did not choose. Built with AI coding tools in the loop.",
+      "LUMO reads the member's profile, applications, interviews, network, documents and their paperwork reviews, and the memories they allow. In the case study's recording, it suggests a shorter resume bullet on the page, and the resume changes only when the person applies it. Because it can change a member's records, it has two jobs: answer the question that was asked, and change nothing the person did not choose. Built with AI coding tools in the loop.",
     route: "/work/lumo",
     anchor: "context",
     tags: ["ai assistant", "lumo", "chat", "context", "agents"],
@@ -573,7 +573,7 @@ export const evidence: EvidenceItem[] = [
     summary:
       "LUMO asks before it changes anything: a card appears only when the model calls a write tool with a concrete subject, and the tracker changes only when the member confirms.",
     detail:
-      "Louie deleted four classifier takeover flows. The write tools return a card instead of writing. On writing-help turns (tailor, rewrite, simplify) the write tools are not offered at all, and one turn can produce one card. A confirmed change runs through the same code Offboard's connector for outside AI agents uses.",
+      "Louie deleted four classifier takeover flows. The write tools return a card instead of writing. On writing-help turns (tailor, rewrite, simplify) the write tools are not offered at all, and one turn can produce one card. LUMO started with four write tools and has eight as of December 2026, all behind the same gate. Two drafting tools sit outside it: a resume suggestion the member applies or skips, and a paperwork email draft. A confirmed tracker change runs through the same code Offboard's connector for outside AI agents uses.",
     route: "/work/lumo",
     anchor: "decision-cards",
     tags: ["confirmation", "write tools", "tool calling", "lumo", "cards"],
@@ -601,10 +601,24 @@ export const evidence: EvidenceItem[] = [
     summary:
       "One switch controls every money fact LUMO reads, outside agents never see offers, and LUMO never claims to cancel or refund.",
     detail:
-      "With the money switch off, LUMO sees only the company and title of each offer. A database rule returns no offer rows to a connected AI agent. Support answers come from the Help page's own answers. A required test case checks that LUMO does not reach for the interview schedule after a crisis statement.",
+      "With the money switch off, LUMO sees only the company and title of each offer. A database rule returns no offer rows to a connected AI agent. Support answers come from the Help page's own answers.",
     route: "/work/lumo",
     anchor: "decision-limits",
     tags: ["privacy", "guardrails", "safety", "lumo", "money", "support"],
+    skills: ["AI Product Design", "Systems Design"],
+    evidenceType: "product",
+  },
+  {
+    id: "lumo-crisis-check",
+    project: "offboard",
+    title: "A crisis message gets a fixed reply, not a model's answer",
+    summary:
+      "LUMO checks each chat message before any model runs. A message that names suicide or self-harm gets a fixed 988 reply and alerts a person on the team; a message that sounds worn down gets an answer plus a 988 line.",
+    detail:
+      "Live since October 31, 2026. Before, the web chat's model wrote its own safety answer, which changed from turn to turn, and no one on the team was told. Slack's phrase list had the opposite fault: \"my employer will end my contract\" set off the crisis reply. Louie chose two levels over one hard stop, so that job-search venting still gets an answer. The alert never includes what the person wrote. Limit: English phrases only. Do not give counts of crisis messages.",
+    route: "/work/lumo",
+    anchor: "decision-crisis",
+    tags: ["safety", "crisis", "988", "mental health", "guardrails", "lumo"],
     skills: ["AI Product Design", "Systems Design"],
     evidenceType: "product",
   },
@@ -615,7 +629,7 @@ export const evidence: EvidenceItem[] = [
     summary:
       "LUMO is live in Offboard. Its published numbers are test results, not usage.",
     detail:
-      "On unchanged code LUMO scores 30 to 32 of its 32 release cases, at about half a cent a turn. The numbers show quality checks, not usage, revenue, or retention. Louie does not publish LUMO usage numbers. Do not claim the panel bet succeeded: its 30-day read was due in late October 2026 and has not run, because the spec left the read date blank at release.",
+      "LUMO's last two full test runs, on December 13 and 14, 2026, each passed 76 of 77 release cases, at about 0.7 cents a turn before tool costs. The numbers show quality checks, not usage, revenue, or retention. Louie does not publish LUMO usage numbers. Do not claim the panel bet succeeded: its 30-day read was due in late October 2026 and has not run, because the spec left the read date blank at release.",
     route: "/work/lumo",
     anchor: "outcomes",
     tags: ["outcome", "usage", "limits", "lumo"],

@@ -66,6 +66,7 @@ export const LUMO_ANCHORS = [
   { id: "decision-cards", label: "Propose, then confirm" },
   { id: "decision-panel", label: "Beside the page" },
   { id: "decision-limits", label: "What it reads and claims" },
+  { id: "decision-crisis", label: "When a model should not answer" },
   { id: "outcomes", label: "Outcomes" },
   { id: "learnings", label: "Learnings" },
 ] as const satisfies readonly Anchor[];

@@ -1365,3 +1365,31 @@ in `plans/053-ghost-facts.md`.
 - **Not done.** The band re-measure: the read-only database login cannot
   read ghost check rows, and a read with the service key was refused by the
   session's safety check. Usage numbers stay off the site.
+
+### LUMO case study refresh, December 15, 2026
+
+Louie asked for the LUMO page to match the product. The facts were re-read in
+the Offboard repository at `origin/main` 109d8caac; the sources are in a
+comment at the top of `content/work/lumo.mdx`.
+
+- **Tools.** The page said ten tools (six read, four write). LUMO now has
+  about 20 read tools, two drafting tools, and eight write tools behind one
+  gate. "No card can appear" on a writing turn was no longer true: a resume
+  request can return a suggestion. The tool gate demo shows that turn. The
+  ninth write tool is in beta and is left out.
+- **Scores and cost.** 76 of 77 release cases in each of the last two full
+  runs (December 13 and 14, 2026), and about 0.7 cents a turn before tool
+  costs. LUMO Bench keeps its own dated numbers, which end on November 23.
+- **New section, Decision 04** (`decision-crisis`, Louie, 2026-12-15): the
+  two-level crisis check, with a demo (`crisis-check.tsx`). The clear level is
+  described, not written out. Counts from the Offboard plan stay off the page.
+- **Visuals.** The hero recording, `steps.webp` and `card.webp` were retaken
+  on December 15, 2026 in the redesigned app, on a QA account. The hero is
+  now 1920x1200 and shows a resume suggestion beside the page. It is cut from
+  one take: the wait runs at 4x, 1.4 seconds of a still frame are removed, and
+  a resting mouse pointer is painted out. The resume edit was undone after.
+  `steps.webp` joins two scroll positions of one reply. The company and
+  people in it are made up.
+- **Changed example.** The steps screenshot and card moved from a synthetic
+  severance agreement to a made-up job application, because this QA account
+  has no synthetic agreement. A planned "save my last day" clip was dropped.
