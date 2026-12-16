@@ -1393,3 +1393,19 @@ comment at the top of `content/work/lumo.mdx`.
 - **Changed example.** The steps screenshot and card moved from a synthetic
   severance agreement to a made-up job application, because this QA account
   has no synthetic agreement. A planned "save my last day" clip was dropped.
+
+### LUMO Bench: results to December 14, December 16, 2026
+
+Facts and sources are in `plans/054-bench-december-facts.md`.
+
+- **Results.** 77 cases (was 73), 115 full runs on file (was 99), and the
+  December runs. `trend.webp` is redrawn to December 14, with the two
+  new-code runs as hollow dots.
+- **Added.** New cases that fail before a feature exists, a side effect
+  caught before release, and the community question set.
+- **Corrected.** The bench runs LUMO's code locally before release, not the
+  deployed site. The release gate has a signed exception.
+- **Planned, not built** (Louie, 2026-12-16). The six planted-instruction
+  cases on this page, and the unfinished parts of the LUMO Sentry page, now
+  say "planned". The Sentry hero is redrawn to match. Change each one to
+  present tense when it is live.

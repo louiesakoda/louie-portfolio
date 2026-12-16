@@ -1,10 +1,13 @@
 <!doctype html>
 <!--
-  LUMO Bench trend (Plan 052, facts A1 to A4, approved by Louie 2026-11-23).
+  LUMO Bench trend (Plan 052, facts A1 to A4, approved by Louie 2026-11-23;
+  extended to 2026-12-14 by plans/054-bench-december-facts.md).
   Rendered to public/work/lumo-bench/trend.webp by render.cjs.
   Data: every baseline run (unchanged code, first attempt, 45 or more cases)
   in Offboard's documentation/qa/ai-runs/2026-10-23.md to 2026-11-23.md,
-  read at origin/main 1e728a422. Retries are left out.
+  read at origin/main 1e728a422. Retries are left out. Later runs: the
+  s1277 and s1341 files in documentation/qa/ai-runs/lumo-bench/, read at
+  origin/main 109d8caac.
 -->
 <html lang="en">
 <head>
@@ -12,8 +15,8 @@
 <link rel="stylesheet" href="lumo-charts.css">
 <style>
   :root { --brand: var(--bench); --brand-soft: var(--bench-soft); --brand-line: var(--bench-line); }
-  .lede { margin: 22px 0 0; max-width: 56em; font: 400 25px/1.4 var(--display); color: var(--muted); }
-  svg { display: block; margin-top: 30px; overflow: visible; }
+  .lede { margin: 22px 0 0; max-width: 66em; font: 400 25px/1.4 var(--display); color: var(--muted); }
+  svg { display: block; margin-top: 64px; overflow: visible; }
   svg text { font-family: var(--mono); font-weight: 500; }
   .note { display: flex; gap: 18px; align-items: baseline; margin-top: 30px; padding: 22px 28px; border-radius: 16px; background: var(--raised); font: 400 23px/1.4 var(--display); color: var(--muted); }
   .note b { flex: none; font: 500 18px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
@@ -24,17 +27,19 @@
   <header class="masthead">
     <img class="mark" src="../../public/work/lumo-bench/face.webp" alt="">
     <div>
-      <div class="eyebrow">LUMO Bench · Offboard · Oct 23 to Nov 23, 2026</div>
+      <div class="eyebrow">LUMO Bench · Offboard · Oct 23 to Dec 14, 2026</div>
       <h1>More cases, run on every change</h1>
     </div>
   </header>
-  <p class="lede">Each dot is one full run on unchanged code. The set grew from 51 cases to 73, plus 3 control cases, and the bench ran it 99 times in all.</p>
+  <p class="lede">Each filled dot is one full run on unchanged code. The set grew from 51 cases to 77. 115 full runs are on file.</p>
   <svg id="chart" width="1776" height="560" viewBox="0 0 1776 560"></svg>
   <div class="note"><b>Read with care</b><span>Part of the rise is the bench itself getting fixed, not LUMO getting better: a dead test link, a test account out of web lookups, and grader questions that failed correct replies.</span></div>
 </main>
 <script>
   // [label, MM-DD, UTC hour, passed, cases]
-  const runs = [["off1054-t-baseline-1","10-23",22.65,40,51],["off1054-t-baseline-2","10-24",0.7,40,51],["off1074-r3-baseline-1","10-26",17.5,42,51],["off1074-r3-baseline-2","10-26",18.53,39,51],["off1110-baseline-1","10-27",17.17,48,51],["off1110-baseline-2","10-27",18.7,46,51],["off1110-baseline-3","10-27",20.68,44,51],["s1003-baseline-1","10-28",3.07,43,51],["s1003-baseline-2","10-28",3.5,47,51],["s1003-baseline-5","10-28",7.53,44,51],["s1003-baseline-6","10-28",8.03,49,51],["s1010-baseline-1","10-28",23.32,47,52],["s1010-baseline-2","10-28",23.53,48,52],["s1021-baseline-1","10-31",3.92,50,52],["s1021-baseline-2","10-31",4.13,50,52],["s1026-baseline-1","10-31",20.03,50,55],["s1026-baseline-2","10-31",20.25,52,55],["s1030-baseline-1","11-01",13.85,53,57],["s1030-baseline-2","11-01",14.07,55,57],["s1121-baseline-1","11-10",23.55,57,59],["s1121-baseline-2","11-10",23.8,57,59],["s1135-baseline-1","11-12",4.83,61,61],["s1135-baseline-2","11-12",5.08,60,61],["s1139-baseline-2","11-13",6.02,60,62],["s1139-r2-baseline-1","11-15",4.75,62,62],["s1139-r2-baseline-2","11-15",4.98,62,62],["s1143r-baseline-1","11-17",23.78,63,68],["s1143r-baseline-2","11-18",0.08,61,68],["s1215-baseline-1","11-19",0.18,67,73],["s1215-baseline-2","11-19",0.45,70,73],["s1250-baseline-1","11-22",16.07,72,73],["s1250-baseline-2","11-22",16.32,72,73],["s1250-baseline-3","11-23",16.73,71,73]];
+  const runs = [["off1054-t-baseline-1","10-23",22.65,40,51],["off1054-t-baseline-2","10-24",0.7,40,51],["off1074-r3-baseline-1","10-26",17.5,42,51],["off1074-r3-baseline-2","10-26",18.53,39,51],["off1110-baseline-1","10-27",17.17,48,51],["off1110-baseline-2","10-27",18.7,46,51],["off1110-baseline-3","10-27",20.68,44,51],["s1003-baseline-1","10-28",3.07,43,51],["s1003-baseline-2","10-28",3.5,47,51],["s1003-baseline-5","10-28",7.53,44,51],["s1003-baseline-6","10-28",8.03,49,51],["s1010-baseline-1","10-28",23.32,47,52],["s1010-baseline-2","10-28",23.53,48,52],["s1021-baseline-1","10-31",3.92,50,52],["s1021-baseline-2","10-31",4.13,50,52],["s1026-baseline-1","10-31",20.03,50,55],["s1026-baseline-2","10-31",20.25,52,55],["s1030-baseline-1","11-01",13.85,53,57],["s1030-baseline-2","11-01",14.07,55,57],["s1121-baseline-1","11-10",23.55,57,59],["s1121-baseline-2","11-10",23.8,57,59],["s1135-baseline-1","11-12",4.83,61,61],["s1135-baseline-2","11-12",5.08,60,61],["s1139-baseline-2","11-13",6.02,60,62],["s1139-r2-baseline-1","11-15",4.75,62,62],["s1139-r2-baseline-2","11-15",4.98,62,62],["s1143r-baseline-1","11-17",23.78,63,68],["s1143r-baseline-2","11-18",0.08,61,68],["s1215-baseline-1","11-19",0.18,67,73],["s1215-baseline-2","11-19",0.45,70,73],["s1250-baseline-1","11-22",16.07,72,73],["s1250-baseline-2","11-22",16.32,72,73],["s1250-baseline-3","11-23",16.73,71,73],["s1277-baseline-1","11-25",21.95,73,73],["s1277-baseline-2","11-25",22.63,68,73],["s1277-baseline-3","12-04",18.5,73,73],["s1341-b3","12-12",7.32,74,77],["s1341-b4","12-13",6.22,70,77]];
+  // The new code that shipped on 2026-12-14, drawn hollow.
+  const shipped = [["s1341-g2","12-13",7.67,76,77],["s1341-g8","12-14",16.68,76,77]];
 
   const css = getComputedStyle(document.documentElement);
   const c = (n) => css.getPropertyValue(n).trim();
@@ -50,9 +55,9 @@
 
   const day = (md, h) => {
     const [m, d] = md.split("-").map(Number);
-    return (m === 10 ? d : 31 + d) + h / 24; // days from Oct 0
+    return { 10: 0, 11: 31, 12: 61 }[m] + d + h / 24; // days from Oct 0
   };
-  const x0 = 120, x1 = 1776, start = day("10-23", 0), end = day("11-24", 0);
+  const x0 = 120, x1 = 1776, start = day("10-23", 0), end = day("12-16", 0);
   const x = (t) => x0 + ((t - start) / (end - start)) * (x1 - x0);
   const yTop = 10, yBot = 380, lo = 70, hi = 100;
   const y = (pct) => yBot - ((pct - lo) / (hi - lo)) * (yBot - yTop);
@@ -64,9 +69,9 @@
   }
 
   // Date ticks.
-  for (const md of ["10-23", "10-30", "11-06", "11-13", "11-20"]) {
+  for (const md of ["10-23", "11-01", "11-10", "11-20", "12-01", "12-10"]) {
     const [m, d] = md.split("-").map(Number);
-    const label = `${m === 10 ? "Oct" : "Nov"} ${d}`;
+    const label = `${{ 10: "Oct", 11: "Nov", 12: "Dec" }[m]} ${d}`;
     el("text", { x: x(day(md, 0)), y: yBot + 40, "text-anchor": "middle", fill: c("--quiet"), "font-size": 20 }, label);
   }
 
@@ -82,6 +87,11 @@
   for (const [, md, h, p, n] of runs) {
     el("circle", { cx: x(day(md, h)), cy: y((p / n) * 100), r: 9, fill: c("--brand") });
   }
+  for (const [, md, h, p, n] of shipped) {
+    el("circle", { cx: x(day(md, h)), cy: y((p / n) * 100), r: 8, fill: "none", stroke: c("--ink"), "stroke-width": 3.5 });
+  }
+  el("text", { x: x1, y: y(99) - 30, "text-anchor": "end", fill: c("--ink"), "font-size": 22 }, "New code: 76 of 77, twice");
+  el("text", { x: x1, y: y(91) + 50, "text-anchor": "end", fill: c("--brand"), "font-size": 22 }, "3 new cases fail until the feature is built");
 
   // Set size, as a step line under the axis.
   const yS = 470;
@@ -92,7 +102,7 @@
   steps.forEach(([t, n], i) => {
     const next = i + 1 < steps.length ? steps[i + 1][0] : end;
     el("line", { x1: x(t), x2: x(next), y1: yS, y2: yS, stroke: c("--brand"), "stroke-width": 14, opacity: 0.25 + 0.75 * (i / (steps.length - 1)) });
-    if (n === 51 || n === 57 || n === 62 || n === 68 || n === 73) {
+    if (n === 51 || n === 57 || n === 62 || n === 73 || n === 77) {
       el("text", { x: x(t), y: yS + 50, "text-anchor": "start", fill: c("--ink"), "font-size": 22 }, String(n));
     }
   });

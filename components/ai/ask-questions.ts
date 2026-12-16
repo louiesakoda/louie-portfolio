@@ -65,7 +65,7 @@ export const PAGE_QUESTIONS: readonly PageQuestions[] = [
     questions: [
       { text: "What may LUMO Sentry do without a person?", slug: "lumo-sentry-actions" },
       { text: "How does LUMO Sentry keep AI costs low?", slug: "lumo-sentry-cost" },
-      { text: "How does LUMO Sentry stop planted instructions?", slug: "lumo-sentry-injection" },
+      { text: "How will LUMO Sentry handle planted instructions?", slug: "lumo-sentry-injection" },
     ],
   },
   {

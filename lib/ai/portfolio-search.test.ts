@@ -179,7 +179,7 @@ describe("starter questions (Plan 042)", () => {
     ["How was the LUMO Bench grader checked?", "lumo-grader-check"],
     ["What may LUMO Sentry do without a person?", "lumo-sentry-undoable-actions"],
     ["How does LUMO Sentry keep AI costs low?", "lumo-sentry-rules-first"],
-    ["How does LUMO Sentry stop planted instructions?", "lumo-sentry-outside-text"],
+    ["How will LUMO Sentry handle planted instructions?", "lumo-sentry-outside-text"],
     ["Why did cross-posted jobs score as ghost jobs?", "lumo-ghost-syndication"],
     ["How does the ghost check keep its summary in line with the score?", "lumo-ghost-summary-guard"],
     ["Why does the public ghost checker ask for no email?", "lumo-ghost-no-gate"],

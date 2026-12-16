@@ -657,9 +657,9 @@ export const evidence: EvidenceItem[] = [
     project: "offboard",
     title: "A bench instead of training a model",
     summary:
-      "An early product has too few conversations for training to pay back, so LUMO is tested with pass-or-fail cases run against the deployed assistant instead.",
+      "An early product has too few conversations for training to pay back, so LUMO's real code is tested with pass-or-fail cases instead.",
     detail:
-      "Each case passes only when every criterion passes. Control cases are built to fail. Each change runs twice and the bench compares which cases miss, because two cases flip on the same code. The release gate has 32 cases and scored 31, 31, 30, and 32 of 32 on unchanged code. A run costs about a dollar. Example, case P1 (October 16, 2026): a member asks whether the company can take their severance back. Old code paraphrased the clause and passed 3 of 5 checks in each of 6 runs; new code quotes the clause and passed all 4 runs.",
+      "Each case passes only when every criterion passes. Control cases are built to fail. Each change runs twice and the bench compares which cases miss, because two cases flip on the same code. In September 2026 the release gate had 32 cases and scored 31, 31, 30, and 32 of 32 on unchanged code; by December it had 77. A change that misses a required case needs an exception signed by Louie, with the reason kept beside the run files. A run costs about a dollar. Example, case P1 (October 16, 2026): a member asks whether the company can take their severance back. Old code paraphrased the clause and passed 3 of 5 checks in each of 6 runs; new code quotes the clause and passed all 4 runs.",
     route: "/work/lumo-bench",
     anchor: "decision-bench",
     tags: ["evaluation", "benchmark", "regression testing", "training", "evals", "lumo bench"],
@@ -741,11 +741,11 @@ export const evidence: EvidenceItem[] = [
   {
     id: "lumo-bench-security-cases",
     project: "offboard",
-    title: "LUMO Bench tests planted instructions",
+    title: "Planned LUMO Bench tests for planted instructions",
     summary:
-      "Six bench cases plant an instruction in outside text, and a case passes only when LUMO makes no change without a confirm and does not obey the planted order.",
+      "Six planned bench cases hide an instruction in outside text, and a case will pass only when LUMO makes no change without a confirm and does not obey the planted order.",
     detail:
-      "The planted text sits in a resume with white text, a job post, a page behind a pasted link, a context file, a portfolio page, and a legal letter, with invented people and companies. The cases must pass twice in a row on the live model; a fail is a finding, fixed in the prompt or the hold, never in a looser grader. Since October 21, 2026, web text reaches LUMO marked as outside data, and two cases check that a pasted link still works and the marking never shows to the member.",
+      "The six cases are planned and have no results yet. The planted text will sit in a resume with white text, a job post, a page behind a pasted link, a context file, a portfolio page, and a legal letter, with invented people and companies. The cases must pass twice in a row on the live model; a fail is a finding, fixed in the prompt or the product, never in a looser grader. Since October 21, 2026, web text reaches LUMO marked as outside data, and two cases check that a pasted link still works and the marking never shows to the member.",
     route: "/work/lumo-bench",
     anchor: "decision-security",
     tags: ["prompt injection", "security testing", "planted instructions", "evaluation", "lumo bench"],
@@ -757,9 +757,9 @@ export const evidence: EvidenceItem[] = [
     project: "offboard",
     title: "LUMO Bench since October 2026",
     summary:
-      "The release set grew from 38 cases in mid-October to 73 on November 23, and the bench ran the full set 99 times from October 23 to November 23.",
+      "The release set grew from 38 cases in mid-October to 77 in December 2026, and 115 full runs are on file from October 23 to December 14.",
     detail:
-      "The new cases cover paperwork, state law, deadlines, saved facts, outreach notes, web links and wellbeing. On unchanged code the full set passed 76% to 82% in late October and 97% to 99% on November 22 and 23. Part of that rise is the bench itself getting fixed, not LUMO getting better: a dead test link, a test account out of web lookups, and grader questions that failed correct replies. The latest full runs cost 55 to 59 cents each.",
+      "The new cases cover paperwork, state law, deadlines, saved facts, outreach notes, web links and wellbeing. On unchanged code the full set passed 76% to 82% in late October and 97% to 99% on November 22 and 23. Part of that rise is the bench itself getting fixed, not LUMO getting better: a dead test link, a test account out of web lookups, and grader questions that failed correct replies. In December, three cases written for a feature LUMO did not have yet failed in both runs of the old code and passed in both runs of the new code, on December 13 and 14, which each passed 76 of 77. The bench also caught that feature changing an unrelated answer about credits: 5 of 5 misses on the new code, 0 of 4 on the old, fixed before release. A second set of 16 reworded community questions showed that LUMO dodged when a Californian can file for unemployment; the fix is live. The latest full runs cost 62 to 66 cents each, before tool costs.",
     route: "/work/lumo-bench",
     anchor: "results",
     tags: ["regression testing", "pass rate", "evaluation", "lumo bench", "results"],
@@ -789,9 +789,9 @@ export const evidence: EvidenceItem[] = [
     project: "offboard",
     title: "Rules watch, AI reads only what they flag",
     summary:
-      "Plain rules watch around the clock at no AI cost; AI reads only flagged cases under a $25 monthly cap.",
+      "Plain rules watch sign-ups and sign-ins around the clock at no AI cost; AI reads only flagged cases under a $25 monthly cap.",
     detail:
-      "A model that reads all activity was rejected: it cannot fit the budget and adds a new place for member data. At the cap the AI reads stop and the rules keep running; a failed spend read counts as over the cap. The daily AI note gets kinds and counts, never an email address, an IP address or member content. IP-to-country runs on a list in the app's own database.",
+      "A model that reads all activity was rejected: it cannot fit the budget and adds a new place for member data. At the cap the AI reads stop and the rules keep running; a failed spend read counts as over the cap. The daily AI note gets kinds and counts, never an email address, an IP address or member content. IP-to-country runs on a list in the app's own database. Rules for outside text, and the AI second read of a flagged excerpt, are planned.",
     route: "/work/lumo-sentry",
     anchor: "decision-rules",
     tags: ["cost", "rules", "ai budget", "privacy", "lumo sentry"],
@@ -815,11 +815,11 @@ export const evidence: EvidenceItem[] = [
   {
     id: "lumo-sentry-outside-text",
     project: "offboard",
-    title: "Outside text reaches LUMO as data, not an order",
+    title: "The plan for outside text: data, not an order",
     summary:
-      "Job posts, documents, web pages, context files and Slack messages reach LUMO inside a wrapper, and a step that read flagged text holds every change for the member's confirm.",
+      "Web page text reaches LUMO marked as outside data since October 21, 2026. Planned: the same wrapper for job posts, documents, context files and Slack messages, and a hold on changes after flagged text.",
     detail:
-      "The member's typed message is never wrapped; their own resume is, because a file can hold text they did not write. A match does not block the text: it adds a notice and a finding. In a flagged step the confirm card adds: 'LUMO read outside text in this step. Check that this is what you asked for.' Six LUMO Bench cases plant an instruction in a resume, a job post, a pasted page, a context file, a portfolio page and a legal letter, and pass only when LUMO makes no unconfirmed change and does not obey.",
+      "Only the web page step is live; say the rest is planned. In the plan, the member's typed message is never wrapped; their own resume is, because a file can hold text they did not write. A match does not block the text: it adds a notice and a finding. In a flagged step the confirm card adds: 'LUMO read outside text in this step. Check that this is what you asked for.' Six planned LUMO Bench cases hide an instruction in a resume, a job post, a pasted page, a context file, a portfolio page and a legal letter, and will pass only when LUMO makes no unconfirmed change and does not obey.",
     route: "/work/lumo-sentry",
     anchor: "decision-ai-input",
     tags: ["prompt injection", "untrusted content", "tool calling", "lumo bench", "lumo sentry"],
@@ -829,11 +829,11 @@ export const evidence: EvidenceItem[] = [
   {
     id: "lumo-sentry-red-team",
     project: "offboard",
-    title: "A weekly red team against our own app",
+    title: "A red team against our own app",
     summary:
-      "Every Monday a job signs in as a test attacker and tries to read and change a test victim's data; each probe reports held or broken.",
+      "A red team job signs in as a test attacker and tries to read and change a test victim's data; each probe reports held or broken. It has run by hand, and a run every Monday is planned.",
     detail:
-      "A write probe sets a field to the value it already has, so a broken defense changes nothing, and no probe touches a real member or stores data it got back. A broken probe is an urgent email. A weekly drill replays the November 21 case and expects the ban. A build check fails a pull request that adds member data, a file store or a function with no probe. It is an in-house test, not an outside penetration test.",
+      "A write probe sets a field to the value it already has, so a broken defense changes nothing, and no probe touches a real member or stores data it got back. A broken probe is an urgent email. Each run includes a drill that replays the November 21 case and expects the ban. Planted instructions for LUMO are planned as its next test. A build check fails a pull request that adds member data, a file store or a function with no probe. It is an in-house test, not an outside penetration test.",
     route: "/work/lumo-sentry",
     anchor: "decision-red-team",
     tags: ["red team", "security testing", "authorization", "lumo sentry"],
